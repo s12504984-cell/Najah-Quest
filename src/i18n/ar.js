@@ -1,0 +1,17 @@
+export const messages = {
+  'navigation.home': 'الرئيسية',
+  'navigation.dashboard': 'لوحة التحكم',
+  'navigation.weeklySchedule': 'الجدول الأسبوعي',
+  'navigation.semesterPlanner': 'مخطط الفصل الدراسي',
+  'navigation.studyPlanner': 'مخطط الدراسة الذكي',
+  'navigation.examCountdown': 'العد التنازلي للامتحانات',
+  'navigation.majorExplorer': 'مستكشف التخصصات',
+  'navigation.skillTree': 'شجرة المهارات',
+  'navigation.careerRoadmap': 'المسار المهني',
+  'navigation.universityJourney': 'مسيرة التخرج',
+  'navigation.resourcesHub': 'بنك الموارد',
+  'navigation.studentChallenges': 'تحديات الطلاب',
+  'navigation.decisionSimulator': 'محاكي القرارات الأكاديمية',
+  'navigation.studentProfile': 'الملف الشخصي',
+  'navigation.achievements': 'الإنجازات والأوسمة',
+};

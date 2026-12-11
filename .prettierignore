@@ -1,0 +1,5 @@
+node_modules
+dist
+mock/db.json
+package-lock.json
+coverage

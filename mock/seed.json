@@ -1,0 +1,580 @@
+{
+  "accounts": [
+    {
+      "id": "account-demo",
+      "displayName": {
+        "en": "Tariq Al-Najah (Demo)",
+        "ar": "طارق النجاح · حساب تجريبي"
+      },
+      "displayStudentNumber": "DEMO-001",
+      "active": true
+    },
+    {
+      "id": "account-demo-alt",
+      "displayName": {
+        "en": "Lina (Demo)",
+        "ar": "لينا · حساب تجريبي"
+      },
+      "displayStudentNumber": "DEMO-002",
+      "active": true
+    }
+  ],
+  "profiles": [
+    {
+      "id": "account-demo",
+      "userId": "account-demo",
+      "majorId": "major-cs",
+      "year": 2,
+      "archetype": "cyber-adept",
+      "avatarId": "avatar-default",
+      "interests": [],
+      "dailyGoalHours": 3.5,
+      "leaderboardVisible": false,
+      "equippedBadgeIds": [],
+      "bookmarkedResourceIds": [],
+      "savedOpportunityIds": [],
+      "portfolioNotes": "",
+      "skillState": {
+        "allocatedIds": [],
+        "pointsRemaining": 2,
+        "xpDelta": 0
+      },
+      "baseXp": 100
+    },
+    {
+      "id": "account-demo-alt",
+      "userId": "account-demo-alt",
+      "majorId": "major-cs",
+      "year": 2,
+      "archetype": "cyber-adept",
+      "avatarId": "avatar-default",
+      "interests": [],
+      "dailyGoalHours": 3.5,
+      "leaderboardVisible": false,
+      "equippedBadgeIds": [],
+      "bookmarkedResourceIds": [],
+      "savedOpportunityIds": [],
+      "portfolioNotes": "",
+      "skillState": {
+        "allocatedIds": [],
+        "pointsRemaining": 2,
+        "xpDelta": 0
+      },
+      "baseXp": 0
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-comp231",
+      "code": "COMP231",
+      "title": {
+        "en": "Data Structures",
+        "ar": "هياكل البيانات"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": [],
+      "syllabusResourceId": "resource-bst"
+    },
+    {
+      "id": "course-comp333",
+      "code": "COMP333",
+      "title": {
+        "en": "Databases",
+        "ar": "قواعد البيانات"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp245",
+      "code": "COMP245",
+      "title": {
+        "en": "Object-Oriented Programming",
+        "ar": "البرمجة كائنية التوجه"
+      },
+      "credits": 4,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-math210",
+      "code": "MATH210",
+      "title": {
+        "en": "Discrete Mathematics",
+        "ar": "الرياضيات المتقطعة"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "faculty",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp112",
+      "code": "COMP112",
+      "title": {
+        "en": "Introduction to Programming",
+        "ar": "مقدمة في البرمجة"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-math102",
+      "code": "MATH102",
+      "title": {
+        "en": "Calculus II",
+        "ar": "التفاضل والتكامل ٢"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "faculty",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp351",
+      "code": "COMP351",
+      "title": {
+        "en": "Web Development",
+        "ar": "تطوير الويب"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "elective",
+      "prerequisiteCourseIds": []
+    }
+  ],
+  "majors": [
+    {
+      "id": "major-cs",
+      "code": "CS-DEMO",
+      "name": {
+        "en": "Computer Science (Demo)",
+        "ar": "علم الحاسوب (تجريبي)"
+      },
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "totalCredits": 132,
+      "courseIds": [
+        "course-comp231",
+        "course-comp333",
+        "course-comp245",
+        "course-math210",
+        "course-comp112",
+        "course-math102",
+        "course-comp351"
+      ],
+      "tracks": [
+        {
+          "id": "track-algorithms",
+          "name": {
+            "en": "Algorithms",
+            "ar": "الخوارزميات"
+          }
+        }
+      ]
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "enrollment-demo-comp231",
+      "userId": "account-demo",
+      "courseId": "course-comp231",
+      "termId": "term-demo",
+      "state": "active",
+      "awardedCredits": 0
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-course-comp333",
+      "userId": "account-demo",
+      "courseId": "course-comp333",
+      "termId": "term-demo",
+      "state": "active",
+      "awardedCredits": 0
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-course-comp245",
+      "userId": "account-demo",
+      "courseId": "course-comp245",
+      "termId": "term-demo",
+      "state": "planned",
+      "awardedCredits": 0
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-course-math210",
+      "userId": "account-demo",
+      "courseId": "course-math210",
+      "termId": "term-demo",
+      "state": "active",
+      "awardedCredits": 0
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-course-comp112",
+      "userId": "account-demo",
+      "courseId": "course-comp112",
+      "termId": "term-demo",
+      "state": "completed",
+      "awardedCredits": 3,
+      "grade": "B+"
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-course-math102",
+      "userId": "account-demo",
+      "courseId": "course-math102",
+      "termId": "term-demo",
+      "state": "completed",
+      "awardedCredits": 3,
+      "grade": "A-"
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-spring-course-comp351",
+      "userId": "account-demo",
+      "courseId": "course-comp351",
+      "termId": "term-demo-spring",
+      "state": "planned",
+      "awardedCredits": 0
+    },
+    {
+      "id": "enrollment-account-demo-term-demo-spring-course-comp333",
+      "userId": "account-demo",
+      "courseId": "course-comp333",
+      "termId": "term-demo-spring",
+      "state": "planned",
+      "awardedCredits": 0
+    },
+    {
+      "id": "enrollment-alt-comp231",
+      "userId": "account-demo-alt",
+      "courseId": "course-comp231",
+      "termId": "term-demo",
+      "state": "planned",
+      "awardedCredits": 0
+    }
+  ],
+  "lectures": [
+    {
+      "id": "lecture-demo-bst",
+      "userId": "account-demo",
+      "courseId": "course-comp231",
+      "title": "مختبر الأشجار الثنائية",
+      "startsAt": "2026-12-10T08:00:00Z",
+      "endsAt": "2026-12-10T09:00:00Z",
+      "room": "المختبر التجريبي",
+      "kind": "lab",
+      "notes": "",
+      "translation": {
+        "en": "BST Lab",
+        "ar": "مختبر الأشجار الثنائية"
+      }
+    }
+  ],
+  "attendance": [
+    {
+      "id": "attendance-account-demo-lecture-demo-bst-2026-12-10",
+      "userId": "account-demo",
+      "lectureId": "lecture-demo-bst",
+      "localDate": "2026-12-10",
+      "checkedInAt": "2026-12-10T08:10:00Z",
+      "xp": 25
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest-demo-bst",
+      "userId": "account-demo",
+      "courseId": "course-comp231",
+      "termId": "term-demo",
+      "title": "مراجعة الأشجار الثنائية",
+      "notes": "",
+      "status": "todo",
+      "priority": "normal",
+      "dueAt": "2026-12-11T17:00:00Z",
+      "dailyDate": "2026-12-10",
+      "translation": {
+        "en": "Review BST",
+        "ar": "مراجعة الأشجار الثنائية"
+      }
+    },
+    {
+      "id": "quest-demo-database",
+      "userId": "account-demo",
+      "courseId": "course-comp333",
+      "termId": "term-demo",
+      "title": "حل تمارين قواعد البيانات",
+      "notes": "",
+      "status": "todo",
+      "priority": "urgent",
+      "dueAt": "2026-12-18T16:00:00Z"
+    },
+    {
+      "id": "quest-demo-objects",
+      "userId": "account-demo",
+      "courseId": "course-comp245",
+      "termId": "term-demo",
+      "title": "مراجعة الوراثة والتركيب",
+      "notes": "",
+      "status": "doing",
+      "priority": "normal",
+      "dueAt": "2026-12-19T16:00:00Z"
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam-comp231-mid",
+      "userId": "account-demo",
+      "courseId": "course-comp231",
+      "termId": "term-demo",
+      "title": "امتحان هياكل البيانات النصفي",
+      "startsAt": "2026-12-15T09:00:00Z",
+      "durationMinutes": 90,
+      "room": "قاعة الهندسة ١٠٤",
+      "kind": "midterm",
+      "status": "scheduled",
+      "prep": [
+        {
+          "id": "prep-example",
+          "label": {
+            "en": "Review notes",
+            "ar": "راجع الملاحظات"
+          },
+          "checked": false
+        },
+        {
+          "id": "prep-exercises",
+          "label": {
+            "en": "Solve practice questions",
+            "ar": "حل مسائل تدريبية"
+          },
+          "checked": true
+        },
+        {
+          "id": "prep-review-trees",
+          "label": {
+            "en": "Review balanced trees",
+            "ar": "مراجعة الأشجار المتوازنة"
+          },
+          "checked": false
+        }
+      ],
+      "resourceIds": ["resource-bst", "resource-demo-bst-sheet"],
+      "translation": {
+        "en": "Midterm",
+        "ar": "امتحان هياكل البيانات النصفي"
+      },
+      "weightPercent": 30
+    },
+    {
+      "id": "exam-comp333-final",
+      "userId": "account-demo",
+      "courseId": "course-comp333",
+      "termId": "term-demo",
+      "title": "امتحان قواعد البيانات النهائي",
+      "startsAt": "2026-12-18T09:00:00Z",
+      "durationMinutes": 120,
+      "room": "قاعة المحاضرات التجريبية",
+      "kind": "final",
+      "status": "scheduled",
+      "prep": [],
+      "resourceIds": []
+    },
+    {
+      "id": "exam-math210-quiz",
+      "userId": "account-demo",
+      "courseId": "course-math210",
+      "termId": "term-demo",
+      "title": "اختبار الرياضيات المتقطعة",
+      "startsAt": "2026-12-20T08:00:00Z",
+      "durationMinutes": 45,
+      "room": "قاعة المحاضرات التجريبية",
+      "kind": "quiz",
+      "status": "scheduled",
+      "prep": [],
+      "resourceIds": []
+    },
+    {
+      "id": "exam-comp245-past",
+      "userId": "account-demo",
+      "courseId": "course-comp245",
+      "termId": "term-demo",
+      "title": "اختبار البرمجة السابق",
+      "startsAt": "2026-12-08T08:00:00Z",
+      "durationMinutes": 50,
+      "room": "قاعة المحاضرات التجريبية",
+      "kind": "quiz",
+      "status": "scheduled",
+      "prep": [],
+      "resourceIds": []
+    },
+    {
+      "id": "exam-comp351-mid",
+      "userId": "account-demo",
+      "courseId": "course-comp351",
+      "termId": "term-demo-spring",
+      "title": "امتحان تطوير الويب النصفي",
+      "startsAt": "2027-03-15T08:00:00Z",
+      "durationMinutes": 90,
+      "room": "قاعة المحاضرات التجريبية",
+      "kind": "midterm",
+      "status": "scheduled",
+      "prep": [],
+      "resourceIds": []
+    },
+    {
+      "id": "exam-alt-comp231",
+      "userId": "account-demo-alt",
+      "courseId": "course-comp231",
+      "termId": "term-demo",
+      "title": "اختبار تدريبي لهياكل البيانات",
+      "startsAt": "2026-12-22T10:00:00Z",
+      "durationMinutes": 40,
+      "room": "قاعة تجريبية",
+      "kind": "quiz",
+      "status": "scheduled",
+      "prep": [],
+      "resourceIds": []
+    }
+  ],
+  "studySessions": [
+    {
+      "id": "study-bst",
+      "userId": "account-demo",
+      "courseId": "course-comp231",
+      "title": "مراجعة الأشجار الثنائية",
+      "plannedFor": "2026-12-11",
+      "durationMinutes": 25,
+      "mode": "balanced",
+      "status": "planned",
+      "examId": "exam-comp231-mid",
+      "translation": {
+        "en": "BST Review",
+        "ar": "مراجعة الأشجار الثنائية"
+      }
+    },
+    {
+      "id": "study-demo-database",
+      "userId": "account-demo",
+      "courseId": "course-comp333",
+      "title": "تمارين التطبيع في قواعد البيانات",
+      "plannedFor": "2026-12-10",
+      "durationMinutes": 50,
+      "mode": "deep",
+      "status": "planned",
+      "questId": "quest-demo-database"
+    },
+    {
+      "id": "study-demo-objects",
+      "userId": "account-demo",
+      "courseId": "course-comp245",
+      "title": "مراجعة الوراثة والتركيب",
+      "plannedFor": "2026-12-10",
+      "durationMinutes": 15,
+      "mode": "tactical",
+      "status": "planned",
+      "questId": "quest-demo-objects"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-bst",
+      "courseId": "course-comp231",
+      "facultyId": "faculty-it",
+      "title": {
+        "en": "BST demo notes",
+        "ar": "ملاحظات الشجرة التجريبية"
+      },
+      "category": "study-notes",
+      "summary": {
+        "en": "Fictional study notes",
+        "ar": "ملاحظات دراسية تجريبية"
+      },
+      "kind": "text",
+      "updatedAt": "2026-12-10T07:00:00Z"
+    },
+    {
+      "id": "resource-demo-bst-sheet",
+      "courseId": "course-comp231",
+      "facultyId": "faculty-it",
+      "title": {
+        "en": "Tree review sheet",
+        "ar": "ورقة مراجعة الأشجار"
+      },
+      "category": "study-notes",
+      "summary": {
+        "en": "Fictional review material",
+        "ar": "مادة مراجعة من إعداد المشروع للتجربة"
+      },
+      "kind": "file",
+      "assetPath": "fixtures/tree-review.txt",
+      "mediaType": "text/plain",
+      "updatedAt": "2026-12-10T07:00:00Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "challenge-demo-daily",
+      "userId": "account-demo",
+      "title": "تدريب اليوم",
+      "category": "daily",
+      "status": "available",
+      "dueAt": "2026-12-12T17:00:00Z",
+      "rewardXp": 80,
+      "completionDates": [],
+      "translation": {
+        "en": "Demo Daily Drill",
+        "ar": "تدريب اليوم"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-account-demo-daily-2026-12-09",
+      "userId": "account-demo",
+      "sourceKey": "daily-2026-12-09",
+      "localDate": "2026-12-09",
+      "xp": 50,
+      "createdAt": "2026-12-09T13:00:00Z"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-sample",
+      "userId": "account-demo",
+      "mode": "grades",
+      "termId": "term-demo",
+      "marks": [
+        {
+          "courseId": "course-comp231",
+          "grade": "A"
+        }
+      ],
+      "result": {
+        "projectedGpa": 4,
+        "earnedCredits": 3
+      },
+      "createdAt": "2026-12-10T09:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notice-demo",
+      "userId": "account-demo",
+      "title": {
+        "en": "Exam reminder",
+        "ar": "تذكير بالامتحان"
+      },
+      "body": {
+        "en": "Check your demo exam date",
+        "ar": "تحقق من موعد الامتحان التجريبي"
+      },
+      "createdAt": "2026-12-10T11:00:00Z",
+      "readAt": null,
+      "targetPageId": "PAGE_EXAM_COUNTDOWN"
+    }
+  ]
+}
