@@ -8,26 +8,55 @@ import { ACTION_IDS } from '../../constants/actions.js';
 import { AsyncState } from '../../components/shared/AsyncState.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import useFetch from '../../hooks/useFetch.js';
-import useLocalStorage from '../../hooks/useLocalStorage.js';
-import sumBy from '../../utils/sumBy.js';
+import { useResource } from '../../hooks/useResource.js';
+import { challenges, claims } from '../../services/resources.js';
+import { calculateXp } from '../../utils/calculations.js';
+import { campusDate, getWeekStart } from '../../utils/dates.js';
 
-// الصفحة بتجيب بياناتها من ملف fixtures، وبعدها بتعرض المحتوى
+// الصفحة بتجيب: محتوى التحديات من ملف fixtures، وتقدّم الطالب ونقاطه من JSON Server
 export default function StudentChallengesPage() {
   const { session } = useAuth();
+  const userId = session.userId;
   const { data, error, reload } = useFetch('fixtures/student-challenges.json');
-  if (!data) {
+  const profile = useResource('profiles', { id: userId });
+  const myClaims = useResource('claims', { filters: { userId } });
+  const attendance = useResource('attendance', { filters: { userId } });
+  const records = useResource('challenges', { filters: { userId } });
+
+  const all = [profile, myClaims, attendance, records];
+  const failed = error || all.some((item) => item.status === 'error');
+  if (!data || all.some((item) => !item.data)) {
+    function retry() {
+      reload();
+      all.forEach((item) => item.reload());
+    }
     return (
       <div className="mx-auto w-full max-w-[90rem] px-4 pt-6 md:px-6">
-        <AsyncState status={error ? 'error' : 'loading'} onRetry={reload} />
+        <AsyncState status={failed ? 'error' : 'loading'} onRetry={retry} />
       </div>
     );
   }
-  return <StudentChallengesContent data={data} userId={session.userId} />;
+  return (
+    <StudentChallengesContent
+      data={data}
+      userId={userId}
+      profile={profile.data}
+      claimList={myClaims.data}
+      attendance={attendance.data}
+      records={records.data}
+    />
+  );
 }
 
-function StudentChallengesContent({ data, userId }) {
-  const { TABS, HERO_STATS, FEATURED_RAID, CHALLENGES, START_XP, SPOILS_XP } =
-    data;
+function StudentChallengesContent({
+  data,
+  userId,
+  profile,
+  claimList,
+  attendance,
+  records,
+}) {
+  const { TABS, HERO_STATS, FEATURED_RAID, CHALLENGES, SPOILS_XP } = data;
 
   // نقرأ ?category= من الرابط، وأي قيمة غير معروفة ترجع "الكل"
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,36 +66,96 @@ function StudentChallengesContent({ data, userId }) {
     : 'all';
 
   const [activeTab, setActiveTab] = useState(startCategory);
-  // التقدم محفوظ بالمتصفح لكل طالب لحاله (المفتاح فيه رقم الطالب)
-  const [challenges, setChallenges] = useLocalStorage(
-    userId + '.challenges.list',
-    CHALLENGES,
-  );
-  const [claimedIds, setClaimedIds] = useLocalStorage(
-    userId + '.challenges.claimed',
-    [],
-  ); // المكافآت اللي انستلمت
-  const [submittedIds, setSubmittedIds] = useLocalStorage(
-    userId + '.challenges.submitted',
-    [],
-  ); // الحلول المرسلة
-  const [spoilsClaimed, setSpoilsClaimed] = useLocalStorage(
-    userId + '.challenges.spoilsClaimed',
-    false,
-  );
   const [notice, setNotice] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  // الرصيد = البداية + كل المكافآت المستلمة
-  const claimedChallenges = challenges.filter((item) =>
-    claimedIds.includes(item.id),
-  );
-  const claimedXp = sumBy(claimedChallenges, (item) => item.rewardXp);
-  const myXp = START_XP + claimedXp + (spoilsClaimed ? SPOILS_XP : 0);
+  const today = campusDate();
+  const spoilsKey = 'spoils-' + getWeekStart(today);
 
-  const visibleChallenges = challenges.filter(
+  // سجل الطالب لكل تحدي محفوظ على السيرفر، ورقمه: رقم التحدي + رقم الطالب
+  function recordIdOf(challengeId) {
+    return challengeId + '-' + userId;
+  }
+  function findRecord(challengeId) {
+    return records.find((record) => record.id === recordIdOf(challengeId));
+  }
+  function isClaimed(sourceKey) {
+    return claimList.some((claim) => claim.sourceKey === sourceKey);
+  }
+
+  // التقدم = التقدم المبدئي من الملف + الأيام المسجلة على السيرفر
+  const challengeList = CHALLENGES.map((challenge) => {
+    const record = findRecord(challenge.id);
+    const dates = record ? record.completionDates : [];
+    return {
+      ...challenge,
+      current: Math.min(challenge.current + dates.length, challenge.total),
+      recordedToday: dates.includes(today),
+      submissionNote: record?.submissionNote ?? '',
+    };
+  });
+
+  // الـ XP المشترك لكل الموقع (نفس الرقم اللي بالقائمة الجانبية)
+  const myXp = calculateXp({
+    baseXp: profile.baseXp,
+    claims: claimList,
+    attendance,
+    skillDelta: profile.skillState?.xpDelta,
+  });
+  const claimedCount = challengeList.filter((item) =>
+    isClaimed(item.id),
+  ).length;
+  const spoilsClaimed = isClaimed(spoilsKey);
+  const spoilsEligible = claimedCount > 0;
+
+  const visibleChallenges = challengeList.filter(
     (item) => activeTab === 'all' || item.category === activeTab,
   );
   const showRaid = activeTab === 'all' || activeTab === FEATURED_RAID.category;
+
+  // كل الحفظ بيمر من هون: بنمنع الضغط مرتين، وبنعرض رسالة نجاح أو خطأ
+  async function save(task, successMessage) {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await task();
+      setNotice(successMessage);
+    } catch {
+      setNotice('تعذّر الحفظ، حاول مرة ثانية.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  // بنعدّل سجل التحدي إذا موجود، أو بننشئه أول مرة
+  async function saveRecord(challenge, changes) {
+    const record = findRecord(challenge.id);
+    if (record) {
+      await challenges.patch(record.id, changes);
+    } else {
+      await challenges.create({
+        id: recordIdOf(challenge.id),
+        userId,
+        title: challenge.title,
+        category: challenge.category,
+        ...changes,
+      });
+    }
+  }
+
+  // بنضيف مكافأة برقم ثابت، فما بتنحسب مرتين لنفس المصدر
+  async function addClaim(sourceKey, xp) {
+    const existing = await claims.list({ userId, sourceKey });
+    if (existing.length > 0) return;
+    await claims.create({
+      id: 'claim-' + userId + '-' + sourceKey,
+      userId,
+      sourceKey,
+      xp,
+      localDate: today,
+      createdAt: new Date().toISOString(),
+    });
+  }
 
   // STUDENT_CHALLENGES_FILTER_CATEGORY
   function handleFilterCategory(tabId) {
@@ -76,36 +165,43 @@ function StudentChallengesContent({ data, userId }) {
     });
   }
 
-  // STUDENT_CHALLENGES_RECORD_DAY: نزيد التقدم خطوة وحدة
-  function handleAction(challenge) {
-    setChallenges(
-      challenges.map((item) =>
-        item.id === challenge.id
-          ? { ...item, current: Math.min(item.current + 1, item.total) }
-          : item,
-      ),
+  // STUDENT_CHALLENGES_RECORD_DAY: يوم واحد بس لكل تاريخ
+  function handleRecordDay(challenge) {
+    if (challenge.recordedToday || challenge.current >= challenge.total) return;
+    const record = findRecord(challenge.id);
+    const dates = record ? record.completionDates : [];
+    save(
+      () => saveRecord(challenge, { completionDates: [...dates, today] }),
+      `تم تسجيل يوم ${today} في "${challenge.title}".`,
     );
-    setNotice(`تم تسجيل التقدم في "${challenge.title}".`);
   }
 
-  // STUDENT_CHALLENGES_SUBMIT_SOLUTION: حل تجريبي غير مُقيَّم، مرة وحدة
-  function handleSubmitSolution(id) {
-    setSubmittedIds([...submittedIds, id]);
-    setNotice('تم إرسال الحل التجريبي.');
+  // STUDENT_CHALLENGES_SUBMIT_SOLUTION: نص الحل بينحفظ على السيرفر، مرة وحدة
+  function handleSubmitSolution(challenge, note) {
+    const text = note.trim();
+    if (text === '' || text.length > 300 || challenge.submissionNote) return;
+    save(
+      () => saveRecord(challenge, { submissionNote: text }),
+      'تم حفظ الحل (تجريبي، غير مُقيَّم).',
+    );
   }
 
   // STUDENT_CHALLENGES_CLAIM_REWARD: المكافأة تنستلم مرة وحدة بس
   function handleClaimReward(challenge) {
-    if (claimedIds.includes(challenge.id)) return;
-    setClaimedIds([...claimedIds, challenge.id]);
-    setNotice(`تمت إضافة +${challenge.rewardXp} XP إلى رصيدك.`);
+    if (challenge.current < challenge.total || isClaimed(challenge.id)) return;
+    save(
+      () => addClaim(challenge.id, challenge.rewardXp),
+      `تمت إضافة +${challenge.rewardXp} XP إلى رصيدك.`,
+    );
   }
 
-  // STUDENT_CHALLENGES_CLAIM_SPOILS
+  // STUDENT_CHALLENGES_CLAIM_SPOILS: مرة وحدة كل أسبوع، وبعد إكمال تحدي واحد على الأقل
   function handleClaimSpoils() {
-    if (spoilsClaimed) return;
-    setSpoilsClaimed(true);
-    setNotice(`تم استلام غنائم الأسبوع: +${SPOILS_XP} XP.`);
+    if (spoilsClaimed || !spoilsEligible) return;
+    save(
+      () => addClaim(spoilsKey, SPOILS_XP),
+      `تم استلام غنائم الأسبوع: +${SPOILS_XP} XP.`,
+    );
   }
 
   return (
@@ -145,21 +241,26 @@ function StudentChallengesContent({ data, userId }) {
               <button
                 data-action-id={ACTION_IDS.STUDENT_CHALLENGES_CLAIM_SPOILS}
                 onClick={handleClaimSpoils}
-                disabled={spoilsClaimed}
+                disabled={spoilsClaimed || !spoilsEligible || saving}
+                title={spoilsEligible ? '' : 'أكمل تحدي واستلم مكافأته أولاً'}
                 className="flex items-center gap-1 rounded-md bg-accent px-3 py-1 font-bold text-inset disabled:opacity-40"
               >
                 <Icon name="redeem" className="text-base" />
                 {spoilsClaimed ? 'تم الاستلام' : 'استلام الغنائم'}
               </button>
             </p>
+            {!spoilsClaimed && !spoilsEligible && (
+              <p className="text-xs text-muted">
+                الغنائم بتنفتح بعد ما تستلم مكافأة تحدي واحد على الأقل.
+              </p>
+            )}
           </div>
           <p className="flex items-center gap-2 rounded-lg bg-raised px-4 py-3 text-sm">
             <Icon name="checklist" className="text-[1.15rem]" />
             <span>
               <span className="block text-muted">تقدم الفصل</span>
               <b>
-                <LtrNumbers text={34 + claimedIds.length + ' / 50'} /> مهمة
-                مكتملة
+                <LtrNumbers text={34 + claimedCount + ' / 50'} /> مهمة مكتملة
               </b>
             </span>
           </p>
@@ -329,9 +430,9 @@ function StudentChallengesContent({ data, userId }) {
                 <ChallengeCard
                   key={challenge.id}
                   challenge={challenge}
-                  isClaimed={claimedIds.includes(challenge.id)}
-                  isSubmitted={submittedIds.includes(challenge.id)}
-                  onAction={handleAction}
+                  isClaimed={isClaimed(challenge.id)}
+                  saving={saving}
+                  onRecord={handleRecordDay}
                   onSubmit={handleSubmitSolution}
                   onClaim={handleClaimReward}
                 />

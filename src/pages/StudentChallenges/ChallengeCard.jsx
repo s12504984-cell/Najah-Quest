@@ -18,8 +18,8 @@ const ACTION_ID_BY_TYPE = {
 export default function ChallengeCard({
   challenge,
   isClaimed,
-  isSubmitted,
-  onAction,
+  saving,
+  onRecord,
   onSubmit,
   onClaim,
 }) {
@@ -28,6 +28,17 @@ export default function ChallengeCard({
 
   const percent = Math.round((challenge.current / challenge.total) * 100);
   const isDone = challenge.current >= challenge.total;
+  const isSubmitted = challenge.submissionNote !== '';
+  // زر التسجيل بيتعطّل إذا انسجّل اليوم، وزر الإرسال إذا انبعث الحل
+  const isLocked =
+    saving ||
+    (challenge.action === 'record' && challenge.recordedToday) ||
+    (challenge.action === 'submit' && isSubmitted);
+
+  let buttonText = challenge.button.text;
+  if (challenge.action === 'record' && challenge.recordedToday)
+    buttonText = 'تم تسجيل اليوم';
+  if (challenge.action === 'submit' && isSubmitted) buttonText = 'تم الإرسال';
 
   let progressText = `${challenge.current} / ${challenge.total} (${percent}%)`;
   if (challenge.asPercent) progressText = `مكتمل بنسبة ${percent}%`;
@@ -37,14 +48,14 @@ export default function ChallengeCard({
   // الزر الرئيسي حسب نوع التحدي
   function handleMainButton() {
     if (challenge.action === 'submit') setShowForm(!showForm);
-    else onAction(challenge);
+    else onRecord(challenge);
   }
 
   // إرسال الحل: نرفض النص الفاضي
   function handleSubmitForm(event) {
     event.preventDefault();
     if (note.trim() === '') return;
-    onSubmit(challenge.id);
+    onSubmit(challenge, note);
     setShowForm(false);
   }
 
@@ -119,8 +130,19 @@ export default function ChallengeCard({
       )}
 
       {isSubmitted && (
-        <p className="mb-3 text-xs text-accent">
-          تم إرسال الحل (تجريبي، غير مُقيَّم).
+        <div className="mb-3 rounded-lg bg-accent/10 p-3 text-xs">
+          <p className="mb-1 font-bold text-accent">
+            حلّك المحفوظ (تجريبي، غير مُقيَّم):
+          </p>
+          <p className="whitespace-pre-wrap break-words text-muted">
+            {challenge.submissionNote}
+          </p>
+        </div>
+      )}
+
+      {challenge.action === 'record' && challenge.recordedToday && !isDone && (
+        <p className="mb-3 text-xs text-muted">
+          سجّلت اليوم. ارجع بكرا لتسجّل يوم جديد.
         </p>
       )}
 
@@ -147,7 +169,8 @@ export default function ChallengeCard({
               data-action-id={ACTION_IDS.STUDENT_CHALLENGES_CLAIM_REWARD}
               data-entity-id={challenge.id}
               onClick={() => onClaim(challenge)}
-              className="flex shrink-0 items-center gap-2 rounded-lg bg-amber-300 px-4 py-2 text-sm font-bold text-inset"
+              disabled={saving}
+              className="flex shrink-0 items-center gap-2 rounded-lg bg-amber-300 px-4 py-2 text-sm font-bold text-inset disabled:opacity-40"
             >
               استلام المكافأة
               <Icon name="redeem" className="text-base" />
@@ -158,13 +181,13 @@ export default function ChallengeCard({
             data-action-id={ACTION_ID_BY_TYPE[challenge.action]}
             data-entity-id={challenge.id}
             onClick={handleMainButton}
-            disabled={isSubmitted}
+            disabled={isLocked}
             className={
               'flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm disabled:opacity-40 ' +
               BUTTON_STYLES[challenge.button.style]
             }
           >
-            {isSubmitted ? 'تم الإرسال' : challenge.button.text}
+            {buttonText}
             <Icon name={challenge.button.icon} className="text-base" />
           </button>
         )}
