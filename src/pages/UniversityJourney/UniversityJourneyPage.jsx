@@ -1,125 +1,249 @@
 import { useState } from 'react';
-const years = [
-    { id: 1, title: 'السنة الأولى', subtitle: 'أصول المنطق البرمجي', icon: '✦', credits: 33, total: 33, status: 'مكتمل' },
-    { id: 2, title: 'السنة الثانية', subtitle: 'بوتقة النواة الأساسية', icon: '↗', credits: 44, total: 68, status: 'قيد الإنجاز' },
-    { id: 3, title: 'السنة الثالثة', subtitle: 'بوابة التخصص والأنظمة', icon: '▣', credits: 0, total: 33, status: 'مقفلة' },
-    { id: 4, title: 'السنة الرابعة', subtitle: 'مشروع التخرج المتقدم', icon: '▣', credits: 0, total: 30, status: 'مقفلة' },
-];
-const terms = [
-    { id: 'fall-2022', year: 1, title: 'الفصل الأول (خريف 2022) — اليقظة الأكاديمية', credits: 16, status: 'مكتمل', courses: [] },
-    { id: 'spring-2023', year: 1, title: 'الفصل الثاني (ربيع 2023) — صياغة الخوارزميات', credits: 17, status: 'مكتمل', courses: [] },
-    { id: 'fall-2024', year: 2, title: 'الفصل الحالي (خريف 2024) — بوتقة النواة الأساسية', credits: 18, status: 'نشط حاليًا', courses: [
-            { code: 'COMP231', name: 'هياكل البيانات والخوارزميات', status: 'قيد الدراسة' },
-            { code: 'COMP241', name: 'عمارة الحاسوب والمايكروبروسيسور', status: 'مسجّل' },
-            { code: 'COMP250', name: 'أنظمة قواعد البيانات', status: 'قيد الدراسة' },
-            { code: 'COMP262', name: 'أنظمة لينكس وبرمجة الشل', status: 'مسجّل' },
-        ] },
-];
-const requiredCredits = 132;
-const completedCredits = 77;
-const progress = completedCredits / requiredCredits * 100;
+import { Link } from 'react-router';
+import { AsyncState } from '../../components/shared/AsyncState.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { useResource } from '../../hooks/useResource.js';
+import { PAGE_IDS, pageUrl } from '../../routes/routes.js';
+
 const panel = 'rounded-2xl border border-white/5 bg-[#171b27] p-5';
-const progressClass = 'h-2 w-full accent-cyan-300';
-const linkClass = 'inline-block rounded-lg bg-violet-300 px-4 py-2 text-sm font-bold text-violet-950 hover:bg-violet-200';
+const termNames = {
+  'term-demo': 'الفصل التجريبي الأول',
+  'term-demo-spring': 'الفصل التجريبي الثاني',
+};
+const states = { active: 'قيد الدراسة', planned: 'مخطط', completed: 'مكتمل' };
+
 export default function UniversityJourneyPage() {
-    const [selectedYear, setSelectedYear] = useState(2);
-    const [openTerm, setOpenTerm] = useState('fall-2024');
-    const year = years.find((item) => item.id === selectedYear);
-    const visibleTerms = terms.filter((term) => term.year === selectedYear);
-    const yearProgress = year ? year.credits / year.total * 100 : 0;
-    function selectYear(id) {
-        setSelectedYear(id);
-        const firstTerm = terms.find((term) => term.year === id);
-        setOpenTerm(firstTerm ? firstTerm.id : null);
-    }
-    function selectTerm(id) {
-        setOpenTerm(openTerm === id ? null : id);
-    }
-    return (<div dir="rtl" className="min-h-screen bg-[#10131d] px-4 py-8 text-right text-slate-100 md:px-7">
-            <div className="mx-auto max-w-6xl space-y-5">
-                <header className="grid gap-5 rounded-2xl border border-white/5 bg-linear-to-l from-[#1b2836] via-[#171b27] to-[#242333] p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center">
-                    <div>
-                        <p className="mb-2 text-xs font-bold text-cyan-300">حملة المسار الأكاديمي • بيانات تجريبية</p>
-                        <h1 className="text-2xl font-extrabold md:text-4xl">مسيرة التخرج // الملحمة الأكاديمية</h1>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-300">تتبّع مسارك الأكاديمي من السنة الأولى إلى التخرج في علوم الحاسوب.</p>
-                    </div>
-                    <div className="rounded-xl bg-[#171b27] p-4">
-                        <p className="mb-2 flex justify-between gap-2 text-xs text-slate-400">
-                            تزامن الدرجة الإجمالي
-                            <bdi className="font-bold text-cyan-300">{progress.toFixed(1)}%</bdi>
-                        </p>
-                        <progress className={progressClass} value={completedCredits} max={requiredCredits} aria-label="تقدم التخرج"/>
-                        <p className="mt-2 text-xs text-slate-300"><bdi>{completedCredits} / {requiredCredits}</bdi> ساعة معتمدة</p>
-                    </div>
-                </header>
+  // التسجيلات والامتحانات لازم تكون للحساب المفتوح.
+  const { session } = useAuth();
+  const userId = session.userId;
+  const profile = useResource('profiles', { id: userId });
+  const majors = useResource('majors');
+  const enrollments = useResource('enrollments', { filters: { userId } });
+  const courses = useResource('courses');
+  const exams = useResource('exams', { filters: { userId } });
+  const unavailable = [profile, majors, enrollments, courses].find(
+    (resource) => !resource.data || resource.status === 'error',
+  );
 
-                <section className={panel}>
-                    <h2 className="font-bold">المحطة القادمة: بوابة التخصص <span className="text-cyan-300">(90 ساعة معتمدة)</span></h2>
-                    <p className="mt-2 text-sm text-slate-400">متبقي <bdi className="font-bold text-amber-300">{90 - completedCredits}</bdi> ساعة للوصول للمحطة التالية.</p>
-                </section>
+  if (unavailable) {
+    return (
+      <AsyncState status={unavailable.status} onRetry={unavailable.reload} />
+    );
+  }
 
-                <section id="degree-map" className="rounded-2xl border border-white/5 bg-[#0c101a] p-5">
-                    <h2 className="text-lg font-bold">خريطة حملة العوالم الأكاديمية</h2>
-                    <p className="mt-1 text-sm text-slate-400">اكبس على السنة عشان تشوف الفصول المتاحة للعرض.</p>
-                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-                        {years.map((item) => (<button key={item.id} type="button" aria-pressed={selectedYear === item.id} onClick={() => selectYear(item.id)} className={'rounded-xl border p-3 text-center ' + (selectedYear === item.id ? 'border-cyan-300 bg-cyan-300/10 text-cyan-300' : 'border-white/10 bg-[#171b27] hover:border-cyan-300/50')}>
-                                <span aria-hidden="true" className="block text-2xl">{item.icon}</span>
-                                <strong className="mt-1 block text-sm">{item.title}</strong>
-                                <span className="mt-1 block text-xs text-slate-300">{item.subtitle}</span>
-                                <small className="mt-2 block text-slate-400">{item.status}</small>
-                            </button>))}
-                        <div className="rounded-xl border border-amber-300/20 bg-[#171b27] p-3 text-center text-amber-300">
-                            <span aria-hidden="true" className="block text-2xl">☆</span>
-                            <strong className="mt-1 block text-sm">التخرج النهائي</strong>
-                            <small className="mt-2 block text-slate-400">{requiredCredits} ساعة إجمالية</small>
-                        </div>
-                    </div>
-                </section>
+  return (
+    <Journey
+      key={userId}
+      year={profile.data.year}
+      major={majors.data.find((item) => item.id === profile.data.majorId)}
+      enrollments={enrollments.data}
+      courses={courses.data}
+      exams={exams.data ?? []}
+    />
+  );
+}
 
-                <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-                    <section id="transcript" className={panel}>
-                        <p className="text-xs font-bold text-violet-300">المحطة المحددة • بيانات تجريبية</p>
-                        <h2 className="mt-2 text-xl font-extrabold">{year?.title}: {year?.subtitle}</h2>
-                        <p className="mt-2 text-sm text-slate-400">إنجاز المستوى <bdi className="font-bold text-cyan-300">{yearProgress.toFixed(1)}%</bdi></p>
+function Journey({ year, major, enrollments, courses, exams }) {
+  const [selectedTerm, setSelectedTerm] = useState(null);
 
-                        <div className="mt-5 space-y-3">
-                            {visibleTerms.length === 0 && <p className="rounded-lg bg-[#111521] p-4 text-sm text-slate-400">الفصول المستقبلية مقفلة، وبيانات مساقاتها التجريبية لسه مش متوفرة.</p>}
-                            {visibleTerms.map((term) => (<div key={term.id} className="rounded-xl border border-white/5 bg-[#111521] p-3">
-                                    <button type="button" aria-expanded={openTerm === term.id} aria-controls={'term-' + term.id} className="flex w-full flex-wrap items-center justify-between gap-2 text-right hover:text-cyan-300" onClick={() => selectTerm(term.id)}>
-                                        <strong className="text-sm">{term.title}</strong>
-                                        <span className="rounded bg-cyan-300/10 px-2 py-1 text-xs text-cyan-300">{term.status} • {term.credits} ساعة</span>
-                                    </button>
-                                    <div id={'term-' + term.id} hidden={openTerm !== term.id}>
-                                        {term.courses.length === 0 ? (<p className="mt-3 text-xs text-slate-400">هذا الفصل مكتمل. تفاصيل المساقات مش مرفقة ببيانات المعاينة.</p>) : (<ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                                                {term.courses.map((course) => (<li key={course.code} className="rounded-lg bg-[#202434] p-3 text-xs">
-                                                        <p className="font-semibold">{course.name} <bdi>({course.code})</bdi></p>
-                                                        <p className="mt-1 text-slate-400">{course.status}</p>
-                                                        {course.code === 'COMP231' && (<a className="mt-2 inline-block text-cyan-300 hover:underline" href="/exams/countdown?examId=exam-comp231-mid#war-room">عرض الامتحان</a>)}
-                                                    </li>))}
-                                            </ul>)}
-                                    </div>
-                                </div>))}
-                        </div>
-                    </section>
+  // بنجمع الساعات الممنوحة للمساقات المكتملة مرة وحدة لكل مساق.
+  const completedByCourse = new Map();
+  for (const entry of enrollments) {
+    if (entry.state !== 'completed' || !Number.isFinite(entry.awardedCredits))
+      continue;
+    const previous = completedByCourse.get(entry.courseId) ?? 0;
+    completedByCourse.set(
+      entry.courseId,
+      Math.max(previous, entry.awardedCredits),
+    );
+  }
+  const completedCredits = [...completedByCourse.values()].reduce(
+    (sum, credits) => sum + credits,
+    0,
+  );
+  const requiredCredits = major?.totalCredits ?? 0;
+  const progress =
+    requiredCredits > 0
+      ? Math.min(100, (completedCredits / requiredCredits) * 100)
+      : 0;
 
-                    <aside className="space-y-4">
-                        <section className={panel}>
-                            <h2 className="text-lg font-extrabold">إحصائيات تقدم الدرجة العلمية</h2>
-                            <p className="mt-2 text-sm text-slate-400">الساعات المعتمدة المقطوعة من إجمالي خطة العرض.</p>
-                            <progress className={'mt-3 ' + progressClass} value={completedCredits} max={requiredCredits} aria-label="الساعات المقطوعة"/>
-                            <dl className="mt-4 space-y-2 text-sm">
-                                <div className="flex justify-between gap-2"><dt>الساعات المنجزة</dt><dd className="text-cyan-300">{completedCredits} ساعة</dd></div>
-                                <div className="flex justify-between gap-2"><dt>المتبقي للتخرج</dt><dd className="text-amber-300">{requiredCredits - completedCredits} ساعة</dd></div>
-                                <div className="flex justify-between gap-2"><dt>المعدل التراكمي</dt><dd className="text-violet-300"><bdi>3.82 / 4.00</bdi></dd></div>
-                            </dl>
-                        </section>
-                        <section className={panel}>
-                            <h2 className="text-lg font-extrabold">المواد الاختيارية</h2>
-                            <p className="mt-2 text-sm leading-relaxed text-slate-400">جرّب أثر اختيار المواد على سيناريو المعدل التجريبي.</p>
-                            <a href="/simulator?mode=grades" className={'mt-4 ' + linkClass}>محاكاة سيناريوهات ومسارات المواد الاختيارية</a>
-                        </section>
-                    </aside>
+  // بيانات الـAPI بتحدد الفصل لكل تسجيل. بنعرض الموجود منها حسب اختيار الطالب.
+  const termIds = [...new Set(enrollments.map((entry) => entry.termId))];
+  const activeTerm = termIds.includes(selectedTerm) ? selectedTerm : termIds[0];
+  const termEnrollments = enrollments.filter(
+    (entry) => entry.termId === activeTerm,
+  );
+
+  return (
+    <div
+      dir="rtl"
+      className="min-h-screen bg-[#10131d] px-4 py-8 text-slate-100 md:px-7"
+    >
+      <div className="mx-auto max-w-6xl space-y-5">
+        <header
+          className={
+            panel +
+            ' grid gap-5 bg-linear-to-l from-[#1b2836] to-[#242333] md:grid-cols-[2fr_1fr] md:items-center'
+          }
+        >
+          <div>
+            <p className="mb-2 text-xs font-bold text-cyan-300">
+              حملة المسار الأكاديمي • بيانات تجريبية
+            </p>
+            <h1 className="text-2xl font-extrabold md:text-4xl">
+              مسيرة التخرج // الملحمة الأكاديمية
+            </h1>
+            <p className="mt-2 text-sm text-slate-300">
+              {major?.name.ar ?? 'التخصص غير محدد'} · السنة {year}
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#171b27] p-4">
+            <h2 className="text-sm font-bold">تقدم التخرج</h2>
+            {requiredCredits > 0 ? (
+              <>
+                <progress
+                  className="mt-2 h-2 w-full accent-cyan-300"
+                  value={progress}
+                  max={100}
+                  aria-label="تقدم التخرج"
+                />
+                <p className="mt-2 flex flex-wrap justify-between gap-2 text-sm">
+                  <span>
+                    <bdi>
+                      {completedCredits} / {requiredCredits}
+                    </bdi>{' '}
+                    ساعة معتمدة
+                  </span>
+                  <bdi className="font-bold text-cyan-300">
+                    {progress.toFixed(1)}%
+                  </bdi>
+                </p>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-slate-300">
+                ساعات الخطة غير متوفرة.
+              </p>
+            )}
+          </div>
+        </header>
+
+        <section id="degree-map" className={panel}>
+          <h2 className="text-lg font-bold">خريطة حملة العوالم الأكاديمية</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            اختار فصل عشان تشوف المساقات المسجلة فيه.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {termIds.map((termId, index) => (
+              <button
+                key={termId}
+                type="button"
+                aria-pressed={activeTerm === termId}
+                aria-controls="transcript"
+                className="rounded-xl border border-white/10 bg-[#10131d] px-4 py-3 text-sm hover:border-cyan-300/50 aria-pressed:border-cyan-300 aria-pressed:text-cyan-300"
+                onClick={() => setSelectedTerm(termId)}
+              >
+                {termNames[termId] ?? 'الفصل ' + (index + 1)}
+              </button>
+            ))}
+            {termIds.length === 0 && (
+              <p className="text-sm text-slate-300">
+                ما في فصول مسجلة لهذا الحساب.
+              </p>
+            )}
+          </div>
+        </section>
+
+        <div className="grid items-start gap-5 xl:grid-cols-[2fr_1fr]">
+          <section id="transcript" className={panel}>
+            <h2 className="text-lg font-extrabold">السجل الأكاديمي</h2>
+            {termEnrollments.length === 0 && (
+              <p className="mt-3 text-sm text-slate-400">
+                ما في مساقات لعرضها.
+              </p>
+            )}
+            {/* نربط التسجيل ببيانات المساق، ونظهر زر الامتحان لو موجود إله. */}
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {termEnrollments.map((entry) => {
+                const course = courses.find(
+                  (item) => item.id === entry.courseId,
+                );
+                const exam = exams.find(
+                  (item) =>
+                    item.courseId === entry.courseId &&
+                    item.termId === entry.termId &&
+                    item.status === 'scheduled',
+                );
+                return (
+                  <li
+                    key={entry.id}
+                    className="rounded-lg bg-[#202434] p-3 text-sm"
+                  >
+                    <p className="font-bold">
+                      {course?.title.ar ?? 'مساق'} <bdi>{course?.code}</bdi>
+                    </p>
+                    <p className="mt-1 text-slate-300">
+                      {states[entry.state] ?? 'الحالة غير متوفرة'}
+                      {entry.state === 'completed' && (
+                        <> · {entry.awardedCredits ?? 0} ساعة معتمدة</>
+                      )}
+                      {entry.grade && (
+                        <>
+                          {' '}
+                          · <bdi>{entry.grade}</bdi>
+                        </>
+                      )}
+                    </p>
+                    {exam && (
+                      <Link
+                        className="mt-2 inline-block text-cyan-300 hover:underline"
+                        to={pageUrl(PAGE_IDS.PAGE_EXAM_COUNTDOWN, {
+                          query: { examId: exam.id },
+                          section: 'war-room',
+                        })}
+                      >
+                        عرض الامتحان
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <aside className="space-y-4">
+            <section className={panel}>
+              <h2 className="text-lg font-extrabold">
+                إحصائيات تقدم الدرجة العلمية
+              </h2>
+              <dl className="mt-3 space-y-2 text-sm">
+                <div className="flex justify-between gap-2">
+                  <dt>الساعات المنجزة</dt>
+                  <dd className="text-cyan-300">{completedCredits} ساعة</dd>
                 </div>
-            </div>
-        </div>);
+                {requiredCredits > 0 && (
+                  <div className="flex justify-between gap-2">
+                    <dt>المتبقي للتخرج</dt>
+                    <dd className="text-amber-300">
+                      {Math.max(0, requiredCredits - completedCredits)} ساعة
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+            <section className={panel}>
+              <h2 className="text-lg font-extrabold">المواد الاختيارية</h2>
+              <Link
+                className="btn-primary mt-3 inline-flex"
+                to={pageUrl(PAGE_IDS.PAGE_DECISION_SIMULATOR, {
+                  query: { mode: 'grades' },
+                })}
+              >
+                محاكاة أثر المواد على المعدل
+              </Link>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
 }
