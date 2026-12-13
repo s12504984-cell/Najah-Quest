@@ -1,0 +1,264 @@
+{
+  "BRANCHES": [
+    {
+      "id": "systems",
+      "label": "فرع تطوير الأنظمة والبرمجيات",
+      "icon": "terminal"
+    },
+    {
+      "id": "cyber",
+      "label": "فرع الأمن السيبراني والتشفير (نشط حالياً)",
+      "icon": "shield"
+    },
+    {
+      "id": "ai",
+      "label": "فرع الذكاء الاصطناعي وعلم البيانات",
+      "icon": "psychology"
+    },
+    {
+      "id": "theory",
+      "label": "فرع الحوسبة النظرية والخوارزميات",
+      "icon": "account_tree"
+    }
+  ],
+  "CAREER_MATCHES": [
+    {
+      "title": "محلل أمن سيبراني (SOC Analyst)",
+      "icon": "shield",
+      "percent": 60,
+      "skills": "12 / 7",
+      "season": "ربيع 2026"
+    },
+    {
+      "title": "مهندس نظم وبرمجيات خلفية",
+      "icon": "dns",
+      "percent": 42,
+      "skills": "12 / 5",
+      "season": "خريف 2026"
+    }
+  ],
+  "RESET_PENALTY_XP": 100,
+  "SKILL_DETAILS": {
+    "reverse": {
+      "subtitle": "المستوى 3 • تخصص الأمن السيبراني والتشفير",
+      "description": "تفكيك الشفرات المترجمة باستخدام IDA Pro و Ghidra، تحليل تدفق التنفيذ، اكتشاف ثغرات فيض الذاكرة (Buffer Overflow) المؤقتة واستخراج ثغرات يوم الصفر.",
+      "requirements": [
+        {
+          "text": "تحليل حزم الشبكات MITM (مستوى 2)",
+          "done": true
+        },
+        {
+          "text": "الخوارزميات المتقدمة وتحليل O(n) (مستوى 3)",
+          "done": true
+        }
+      ],
+      "boosts": [
+        {
+          "icon": "shield",
+          "label": "استكشاف ثغرات الذاكرة",
+          "value": "+35 نقطة"
+        },
+        {
+          "icon": "key",
+          "label": "كسر التشفير والتجاوز",
+          "value": "+30 نقطة"
+        },
+        {
+          "icon": "trophy",
+          "label": "المحتوى المفتوح",
+          "value": "غارات صيد الثغرات"
+        }
+      ],
+      "costSp": 2
+    }
+  },
+  "START_UNLOCKED_COUNT": 18,
+  "TIERS": [
+    {
+      "level": 1,
+      "title": "الأساسيات البرمجية والهندسية",
+      "noteTop": "[مكتمل 100%]",
+      "noteBottom": "متطلبات السنة الأولى مستوفاة",
+      "skills": [
+        {
+          "id": "python",
+          "branches": ["core"],
+          "name": "أساسيات بايثون و C++",
+          "icon": "code",
+          "status": "done",
+          "badge": "(3/3) مكتمل",
+          "level": "3/3",
+          "xp": "1,200 / 1,200 XP",
+          "progress": 100,
+          "barColor": "bg-gold"
+        },
+        {
+          "id": "oop",
+          "branches": ["core"],
+          "name": "البرمجة كائنية التوجه (OOP)",
+          "icon": "deployed_code",
+          "status": "done",
+          "badge": "(3/3) مكتمل",
+          "level": "3/3",
+          "xp": "950 / 950 XP",
+          "progress": 100,
+          "barColor": "bg-accent"
+        },
+        {
+          "id": "math",
+          "branches": ["core"],
+          "name": "الرياضيات المتقطعة والمنطق",
+          "icon": "calculate",
+          "status": "done",
+          "badge": "(3/3) مكتمل",
+          "level": "3/3",
+          "xp": "1,100 / 1,100 XP",
+          "progress": 100,
+          "barColor": "bg-primary"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "title": "الأنظمة والهندسة الأساسية",
+      "noteTop": "[قيد التقدم • تركيز التخصص]",
+      "noteBottom": "مزامنة القياس النشط HUD",
+      "skills": [
+        {
+          "id": "algo",
+          "branches": ["cyber", "theory"],
+          "name": "الخوارزميات وتحليل O(n)",
+          "icon": "data_array",
+          "status": "done",
+          "badge": "مكتمل 3/3",
+          "level": "3/3",
+          "xp": "مكتمل بالكامل",
+          "progress": 100,
+          "barColor": "bg-accent"
+        },
+        {
+          "id": "mitm",
+          "branches": ["cyber", "systems"],
+          "name": "تحليل حزم الشبكات MITM",
+          "icon": "lan",
+          "status": "active",
+          "badge": "• نشط 2/3",
+          "level": "2/3",
+          "xp": "720 / 1000 XP",
+          "progress": 72,
+          "barColor": "bg-accent"
+        },
+        {
+          "id": "sql",
+          "branches": ["cyber", "systems", "ai"],
+          "name": "قواعد البيانات وعلاقات SQL",
+          "icon": "database",
+          "status": "progress",
+          "badge": "مقدم 30%",
+          "level": "1/3",
+          "xp": "300 / 1000 XP",
+          "progress": 30,
+          "barColor": "bg-gold"
+        },
+        {
+          "id": "linux",
+          "branches": ["cyber", "systems"],
+          "name": "نواة لينكس وأدوات النظام",
+          "icon": "terminal",
+          "status": "progress",
+          "badge": "المستوى 1/3",
+          "level": "1/3",
+          "xp": "450 / 800 XP",
+          "progress": 56,
+          "barColor": "bg-accent"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "title": "التخصصات الاحترافية المتقدمة",
+      "noteTop": "[مرحلة الفتح]",
+      "noteBottom": "شروط المستوى 7 مكتملة",
+      "skills": [
+        {
+          "id": "reverse",
+          "branches": ["cyber"],
+          "name": "الهندسة العكسية وتحليل الثغرات",
+          "icon": "bug_report",
+          "status": "available",
+          "badge": "متاح للفتح",
+          "sp": 2
+        },
+        {
+          "id": "os",
+          "branches": ["cyber", "systems"],
+          "name": "أنظمة التشغيل والالتزام",
+          "icon": "lock",
+          "status": "locked",
+          "badge": "مقفل",
+          "lockNote": "يتطلب قيد السنة 3"
+        },
+        {
+          "id": "crypto",
+          "branches": ["cyber", "theory"],
+          "name": "التشفير التطبيقي والبروتوكولات",
+          "icon": "encrypted",
+          "status": "available",
+          "badge": "متاح للفتح",
+          "sp": 1
+        },
+        {
+          "id": "api",
+          "branches": ["cyber", "systems"],
+          "name": "الخدمات المصغرة وواجهات API",
+          "icon": "api",
+          "status": "available",
+          "badge": "متاح للفتح",
+          "sp": 1,
+          "gold": true
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "قمة الإتقان والاحتراف (Pinnacle)",
+      "noteTop": "• [مشاريع التخرج] [مقفل]",
+      "noteBottom": "بروتوكولات التخرج والمهارات العليا",
+      "skills": [
+        {
+          "id": "devsecops",
+          "branches": ["cyber", "systems"],
+          "requires": ["reverse", "crypto"],
+          "sp": 3,
+          "name": "تأمين السحابة (DevSecOps)",
+          "icon": "lock",
+          "status": "locked",
+          "badge": "مقفل (مقبل إلى)",
+          "lockNote": "مهارة عليا: يتطلب مستوى 8",
+          "lockNoteGold": true
+        },
+        {
+          "id": "redteam",
+          "branches": ["cyber"],
+          "requires": ["reverse"],
+          "sp": 3,
+          "name": "اختبار الاختراق وعمليات Red Team",
+          "icon": "lock",
+          "status": "locked",
+          "badge": "مقفل",
+          "lockNote": "مهارة عليا: تتطلب مهارات المستوى 3"
+        },
+        {
+          "id": "neural",
+          "branches": ["cyber", "ai"],
+          "name": "النماذج العصبية والذكاء الاصطناعي",
+          "icon": "lock",
+          "status": "locked",
+          "badge": "مقفل",
+          "lockNote": "مهارة عليا: تتطلب مهارات المستوى 3"
+        }
+      ]
+    }
+  ],
+  "TOTAL_SKILLS": 45
+}

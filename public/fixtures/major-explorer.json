@@ -1,0 +1,456 @@
+{
+  "COMPARISON": [
+    {
+      "name": "علم الحاسوب (CS)",
+      "nameTone": "text-primary",
+      "hours": 132,
+      "difficulty": "4.0 / 5 (مكثف)",
+      "local": "مرتفع جداً (رام الله / روابي)",
+      "localTone": "text-accent",
+      "regional": "طلب ممتاز (مطور شامل)",
+      "regionalTone": "text-ink"
+    },
+    {
+      "name": "الأمن السيبراني",
+      "nameTone": "text-accent",
+      "hours": 134,
+      "difficulty": "4.5 / 5 (عالي)",
+      "local": "عجز كوادر حاد (بنوك واتصالات)",
+      "localTone": "text-accent",
+      "regional": "أعلى رواتب إقليمياً",
+      "regionalTone": "text-accent font-bold"
+    },
+    {
+      "name": "الذكاء الاصطناعي",
+      "nameTone": "text-gold",
+      "hours": 132,
+      "difficulty": "4.5 / 5 (رياضيات مكثفة)",
+      "local": "متنامٍ وسريع",
+      "localTone": "text-muted",
+      "regional": "طلب قياسي في مراكز الأبحاث",
+      "regionalTone": "text-accent"
+    },
+    {
+      "name": "هندسة أنظمة الحاسوب",
+      "nameTone": "text-ink",
+      "hours": 160,
+      "difficulty": "5.0 / 5 (متقدم جداً)",
+      "local": "مستقر (شركات البنية التحتية)",
+      "localTone": "text-muted",
+      "regional": "مطلوب لشركات العتاد والاتصالات",
+      "regionalTone": "text-ink font-bold"
+    }
+  ],
+  "CORE_COURSES": [
+    {
+      "code": "COMP231",
+      "name": "هياكل البيانات",
+      "status": "done"
+    },
+    {
+      "code": "COMP241",
+      "name": "أنظمة الحاسوب",
+      "status": "done"
+    },
+    {
+      "code": "COMP250",
+      "name": "قواعد البيانات",
+      "status": "progress"
+    },
+    {
+      "code": "COMP332",
+      "name": "نظم التشغيل",
+      "status": "locked"
+    },
+    {
+      "code": "COMP340",
+      "name": "تصميم الخوارزميات",
+      "status": "locked"
+    }
+  ],
+  "DEGREE_OPTIONS": [
+    {
+      "value": "all",
+      "label": "كل الدرجات"
+    },
+    {
+      "value": "bsc",
+      "label": "بكالوريوس علوم"
+    },
+    {
+      "value": "beng",
+      "label": "بكالوريوس هندسة"
+    }
+  ],
+  "EMPLOYERS": [
+    "شركات التقنية الفلسطينية (روابي / رام الله)",
+    "الشركات العالمية عن بعد",
+    "مراكز التقنية في الخليج العربي"
+  ],
+  "FACULTY_OPTIONS": [
+    {
+      "value": "all",
+      "label": "كل الكليات"
+    },
+    {
+      "value": "faculty-it",
+      "label": "كلية تكنولوجيا المعلومات والهندسة"
+    },
+    {
+      "value": "faculty-eng",
+      "label": "كلية الهندسة"
+    },
+    {
+      "value": "faculty-bus",
+      "label": "كلية الأعمال"
+    }
+  ],
+  "FILTER_CHIPS": [
+    "الكل",
+    "علوم الحاسوب وتطبيقاته",
+    "الأمن السيبراني",
+    "هندسة البرمجيات",
+    "الذكاء الاصطناعي",
+    "نظم المعلومات"
+  ],
+  "JOB_TITLES": [
+    "مهندس برمجيات أول",
+    "معماري أنظمة رقمية",
+    "مهندس أبحاث تعلم الآلة"
+  ],
+  "MAJORS": [
+    {
+      "id": "major-cs",
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "fit": 94,
+      "hours": 132,
+      "shortName": "علم الحاسوب (B.Sc)",
+      "courseCodes": [
+        "COMP231",
+        "COMP241",
+        "COMP250",
+        "COMP332",
+        "COMP340",
+        "MATH201"
+      ],
+      "chip": "علوم الحاسوب وتطبيقاته",
+      "department": "قسم علم الحاسوب",
+      "departmentTone": "cyan",
+      "code": "CS-BSC",
+      "name": "علم الحاسوب (Computer Science)",
+      "meta": "ساعات الخطة: 132 ساعة • مسار التخصص المعتمد: الذكاء الاصطناعي وهياكل البيانات",
+      "badge": {
+        "text": "تخصصك المختار (السنة الثالثة)",
+        "style": "selected"
+      },
+      "tags": [
+        "الخوارزميات وهياكل البيانات",
+        "هندسة البرمجيات",
+        "برمجة النظم",
+        "أسس الذكاء الاصطناعي"
+      ],
+      "stats": [
+        {
+          "label": "معدل التوافق معك",
+          "value": "94% توافق",
+          "tone": "cyan",
+          "dot": true,
+          "note": "متوسط راتب الخريج وفرص العمل: 1,400$ - 2,800$",
+          "noteTone": "white"
+        },
+        {
+          "label": "كثافة الرياضيات والبرمجة",
+          "value": "4.0 / 5",
+          "bolts": 4,
+          "note": "تفاضل متقدم + رياضيات متقطعة"
+        },
+        {
+          "label": "مستوى إنجاز الخطة",
+          "progress": 58,
+          "value": "77 / 132",
+          "note": "ساعة مكتملة"
+        }
+      ]
+    },
+    {
+      "id": "major-cyber",
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "fit": 98,
+      "hours": 134,
+      "shortName": "الأمن السيبراني (B.Sc)",
+      "courseCodes": ["COMP231", "COMP241", "COMP332", "MATH201"],
+      "chip": "الأمن السيبراني",
+      "department": "قسم البنية التحتية والأمن الرقمي",
+      "departmentTone": "cyan",
+      "code": "CYBER-BSC",
+      "name": "الأمن السيبراني ومكافحة الجرائم الرقمية (B.Sc)",
+      "meta": "كلية الهندسة وتكنولوجيا المعلومات • ساعات الخطة: 134 ساعة",
+      "badge": {
+        "text": "معدل التوافق معك: 98% (تخصصك الحالي)",
+        "style": "cyan"
+      },
+      "tags": [
+        "أمن الشبكات والأنظمة",
+        "الاختراق الأخلاقي (CEH)",
+        "علم التشفير والتحقيق الجنائي",
+        "الهندسة العكسية"
+      ],
+      "stats": [
+        {
+          "label": "نسبة التوظيف وسوق العمل",
+          "value": "نسبة التوظيف: 96%",
+          "tone": "cyan",
+          "dot": true,
+          "note": "أعلى طلب إقليمي ومحلي"
+        },
+        {
+          "label": "الشهادات المهنية المدمجة",
+          "value": "CompTIA Security+, CEH",
+          "mono": true,
+          "note": "معتمدة مع امتحانات دولية"
+        },
+        {
+          "label": "التداخل مع مساقات الحاسوب",
+          "value": "74% مساقات مشاركة",
+          "mono": true
+        }
+      ]
+    },
+    {
+      "id": "major-ai",
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "fit": 90,
+      "hours": 132,
+      "shortName": "علم البيانات والذكاء الاصطناعي (B.Sc)",
+      "courseCodes": ["COMP231", "COMP250", "MATH201"],
+      "chip": "الذكاء الاصطناعي",
+      "department": "قسم الحوسبة الذكية",
+      "departmentTone": "purple",
+      "code": "AIDS-BSC",
+      "name": "علم البيانات والذكاء الاصطناعي (B.Sc)",
+      "meta": "كلية تكنولوجيا المعلومات • ساعات الخطة: 132 ساعة",
+      "badge": {
+        "text": "معدل التوافق: 90%",
+        "style": "gold"
+      },
+      "tags": [
+        "مسارات تعلم الآلة وتحليل البيانات الضخمة",
+        "التعلم العميق",
+        "معالجة اللغات الطبيعية (NLP)",
+        "الرؤية الحاسوبية"
+      ],
+      "stats": [
+        {
+          "label": "معدل التوظيف العالمي",
+          "value": "95% نمو تصاعدي",
+          "tone": "cyan",
+          "dot": true,
+          "note": "فرص عمل عن بعد (Remote)"
+        },
+        {
+          "label": "مستوى التحدي",
+          "value": "",
+          "bolts": 5,
+          "star": true
+        },
+        {
+          "label": "كثافة الإحصاء والجبر",
+          "value": "4.5 / 5",
+          "note": "جبر خطي وإحصاء مكثف",
+          "noteTone": "gold"
+        }
+      ]
+    },
+    {
+      "id": "major-se",
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "fit": 92,
+      "hours": 136,
+      "shortName": "هندسة البرمجيات (B.Sc)",
+      "courseCodes": ["COMP231", "COMP250", "MATH201"],
+      "chip": "هندسة البرمجيات",
+      "department": "قسم الحوسبة التطبيقية",
+      "departmentTone": "cyan",
+      "code": "SE-BSC",
+      "name": "هندسة البرمجيات (B.Sc)",
+      "meta": "كلية الهندسة وتكنولوجيا المعلومات • ساعات الخطة: 136 ساعة",
+      "badge": {
+        "text": "معدل التوافق: 92%",
+        "style": "cyan"
+      },
+      "tags": [
+        "معمارية السحابة (Cloud Arch)",
+        "منهجيات أجايل و CI/CD",
+        "فحص البرمجيات وضمان الجودة",
+        "الخدمات المصغرة (Microservices)"
+      ],
+      "stats": [
+        {
+          "label": "فرص العمل والشركات",
+          "value": "94% توظيف مباشر",
+          "tone": "cyan",
+          "dot": true
+        },
+        {
+          "label": "صعوبة المواد البرمجية",
+          "value": "3.5 / 5",
+          "bolts": 4,
+          "star": true
+        },
+        {
+          "label": "طبيعة المشاريع",
+          "value": "مشاريع فرق عمل وبرمجيات واقعية"
+        }
+      ]
+    },
+    {
+      "id": "major-ce",
+      "facultyId": "faculty-eng",
+      "degree": "beng",
+      "fit": 85,
+      "hours": 160,
+      "shortName": "هندسة أنظمة الحاسوب (B.Eng)",
+      "courseCodes": ["COMP241", "COMP332", "MATH201"],
+      "chip": "علوم الحاسوب وتطبيقاته",
+      "department": "قسم الهندسة الكهربائية والحاسوب",
+      "departmentTone": "muted",
+      "code": "CE-ENG",
+      "name": "هندسة أنظمة الحاسوب (B.Eng)",
+      "meta": "مختبرات العتاد والمعالجات الدقيقة والشبكات • 160 ساعة معتمدة (5 سنوات)",
+      "badge": {
+        "text": "معدل التوافق: 85%",
+        "style": "gold"
+      },
+      "tags": [
+        "الأنظمة المدمجة (Embedded Systems)",
+        "معمارية العتاد والمعالجات",
+        "إنترنت الأشياء (IoT)",
+        "الروبوتات والتحكم الآلي"
+      ],
+      "stats": [
+        {
+          "label": "طلب مهندسي الأنظمة",
+          "value": "91% توظيف",
+          "tone": "cyan",
+          "dot": true
+        },
+        {
+          "label": "كثافة المقررات الهندسية",
+          "value": "5.0 / 5",
+          "bolts": 5
+        },
+        {
+          "label": "مدة البرنامج الدراسي",
+          "value": "10 فصول دراسية كاملة"
+        }
+      ]
+    },
+    {
+      "id": "major-mis",
+      "facultyId": "faculty-bus",
+      "degree": "bsc",
+      "fit": 80,
+      "hours": 126,
+      "shortName": "نظم المعلومات الإدارية (B.Sc)",
+      "courseCodes": ["COMP250"],
+      "chip": "نظم المعلومات",
+      "department": "قسم نظم المعلومات الإدارية",
+      "departmentTone": "muted",
+      "code": "MIS-BSC",
+      "name": "نظم المعلومات الإدارية وتكنولوجيا الأعمال (B.Sc)",
+      "meta": "كلية الأعمال وتكنولوجيا المعلومات • ساعات الخطة: 126 ساعة",
+      "badge": {
+        "text": "تخصص هجين (إدارة وتقنية)",
+        "style": "muted"
+      },
+      "tags": [
+        "أنظمة المؤسسات (ERP)",
+        "تحليل الأعمال الرقمية",
+        "إدارة قواعد البيانات",
+        "حوكمة تكنولوجيا المعلومات"
+      ],
+      "stats": [
+        {
+          "label": "طلب قطاع الأعمال والشركات",
+          "value": "89% توظيف",
+          "tone": "cyan",
+          "dot": true
+        },
+        {
+          "label": "معدل الصعوبة الفنية",
+          "value": "3.0 / 5",
+          "bolts": 3
+        },
+        {
+          "label": "توزيع المواد",
+          "value": "50% تقنية • 50% إدارة ومالية"
+        }
+      ]
+    }
+  ],
+  "MY_COMPLETED_COURSES": [
+    {
+      "code": "COMP231",
+      "credits": 3
+    },
+    {
+      "code": "COMP241",
+      "credits": 3
+    },
+    {
+      "code": "MATH201",
+      "credits": 3
+    }
+  ],
+  "PLAN_BARS": [
+    {
+      "label": "متطلبات تخصص إجبارية",
+      "credits": 54,
+      "color": "bg-primary"
+    },
+    {
+      "label": "متطلبات كلية",
+      "credits": 24,
+      "color": "bg-accent"
+    },
+    {
+      "label": "متطلبات جامعة",
+      "credits": 24,
+      "color": "bg-gold"
+    },
+    {
+      "label": "تخصص اختياري",
+      "credits": 18,
+      "color": "bg-raised"
+    },
+    {
+      "label": "مشروع وتدريب",
+      "credits": 12,
+      "color": "bg-brand"
+    }
+  ],
+  "TRACKS": [
+    {
+      "id": "track-cs-ai",
+      "icon": "hub",
+      "title": "المسار (أ): هندسة الخوارزميات والذكاء الاصطناعي",
+      "text": "الأنظمة الذكية، النمذجة الرياضية المعقدة، والشبكات العصبية"
+    },
+    {
+      "id": "track-cs-sec",
+      "icon": "shield",
+      "title": "المسار (ب): الأمن السيبراني وحماية النظم",
+      "text": "حماية البنية التحتية، البروتوكولات الدفاعية، وتحليل البرمجيات الخبيثة"
+    },
+    {
+      "id": "track-cs-cloud",
+      "icon": "cloud",
+      "title": "المسار (ج): تطبيقات الويب المتقدمة والحوسبة السحابية",
+      "text": "الأنظمة الموزعة، الخدمات المصغرة السحابية، و Kubernetes"
+    }
+  ]
+}

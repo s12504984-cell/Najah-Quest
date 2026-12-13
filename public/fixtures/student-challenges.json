@@ -1,0 +1,202 @@
+{
+  "CHALLENGES": [
+    {
+      "id": "challenge-3nf",
+      "category": "coding",
+      "tag": "• تحدي قواعد البيانات • COMP333",
+      "tagColor": "text-accent",
+      "side": "متبقي 28 ساعة",
+      "title": "تحدي تسوية قواعد البيانات 3NF في 48 ساعة",
+      "description": "تحويل مخطط علائقي معقد يحتوي على اعتمادات جزئية وانتقالية إلى الشكل المعياري الثالث (3NF) وتوثيق مفاتيح الجداول.",
+      "progressLabel": "حالة الإنجاز",
+      "current": 45,
+      "total": 100,
+      "asPercent": true,
+      "progressColor": "text-accent",
+      "barColor": "bg-accent",
+      "rewardXp": 180,
+      "reward": "المكافأة: +180 XP",
+      "action": "submit",
+      "button": {
+        "text": "إرسال الحل",
+        "icon": "arrow_back",
+        "style": "outline"
+      }
+    },
+    {
+      "id": "challenge-streak",
+      "category": "daily",
+      "tag": "مواظبة وحضور • الحرم الجامعي",
+      "tagColor": "text-gold",
+      "side": "نشط حالياً",
+      "sideBadge": true,
+      "title": "سباق المواظبة الأسبوعي: 5 أيام متتالية حضور ومذاكرة",
+      "description": "تسجيل الحضور في كافة محاضرات الأسبوع واستكمال جلسة مذاكرة يومية واحدة في مكتبة الحرم الجامعي الجديد.",
+      "progressLabel": "أيام الالتزام",
+      "current": 4,
+      "total": 5,
+      "unit": "أيام",
+      "progressColor": "text-gold",
+      "barColor": "bg-gold",
+      "rewardXp": 120,
+      "reward": "المكافأة: +120 XP + مضاعف الخبرة x1.2",
+      "action": "record",
+      "button": {
+        "text": "تسجيل اليوم الأخير",
+        "icon": "touch_app",
+        "style": "gold"
+      }
+    },
+    {
+      "id": "challenge-leetcode",
+      "category": "coding",
+      "tag": "خوارزميات • حل المسائل البرمجية",
+      "tagColor": "text-accent",
+      "side": "6 ساعات متبقية",
+      "title": "بروتوكول حل المسائل اليومي (LeetCode)",
+      "description": "حل مسألتين بمستوى متوسط تركّزان على خوارزميات البحث في الرسم البياني BFS و Dijkstra بالتعقيد الزمني الأمثل.",
+      "progressLabel": "المسائل المحلولة",
+      "current": 1,
+      "total": 2,
+      "progressColor": "text-ink",
+      "barColor": "bg-primary",
+      "rewardXp": 100,
+      "reward": "+100 XP",
+      "rewardNote": "+15 قمة",
+      "action": "record",
+      "button": {
+        "text": "تسجيل مسألة محلولة",
+        "icon": "add_task",
+        "style": "outline"
+      }
+    }
+  ],
+  "FEATURED_RAID": {
+    "id": "challenge-raid-comp231",
+    "category": "guild",
+    "faculty": "كلية الهندسة وتكنولوجيا المعلومات",
+    "timeLeft": "متبقي يومين - 6 مشاركين",
+    "title": "غارة حل مسائل هياكل البيانات الكبرى (COMP231)",
+    "description": "الهدف التعاوني: استكشاف وحل شجرة البحث الثنائي (Binary Search Tree) وخوارزميات موازنة الأشجار AVL بالتعاون مع أعضاء الفريق. يتم تقاسم نقاط الخبرة ووسام خبير الأشجار على كافة المنفذين.",
+    "progress": 78,
+    "reward": "المكافأة: +250 XP + وسام خبير الأشجار",
+    "team": "كتيبة النخبة: فريق صقور السايبر (6/8 أعضاء مسجلين)",
+    "done": "تم إنجاز 39 من 50 شجرة بحثية",
+    "members": ["ط", "ل", "ع", "س", "ر"]
+  },
+  "HERO_STATS": [
+    {
+      "icon": "swords",
+      "iconColor": "text-accent",
+      "label": "المهام التعاونية",
+      "value": "الغارات النشطة: 4",
+      "valueColor": "text-ink"
+    },
+    {
+      "icon": "bolt",
+      "iconColor": "text-gold",
+      "label": "حصاد الأسبوع",
+      "value": "نقاط الخبرة المكتسبة هذا الأسبوع: +850 XP",
+      "valueColor": "text-gold"
+    },
+    {
+      "icon": "shield",
+      "iconColor": "text-muted",
+      "label": "مكانة الفريق الأكاديمي",
+      "value": "ترتيب النقابة: صقور الأمن السيبراني (#1)",
+      "valueColor": "text-accent"
+    }
+  ],
+  "LEADERS": [
+    {
+      "name": "ليلى نابلس",
+      "initials": "ل.ن",
+      "level": "مستوى 9 ...",
+      "xp": 4820,
+      "scopes": ["global", "department", "year"]
+    },
+    {
+      "name": "عمر السائر",
+      "initials": "ع.س",
+      "level": "مستوى 8 ...",
+      "xp": 4150,
+      "scopes": ["global", "department"]
+    },
+    {
+      "name": "سارة مرعي",
+      "initials": "س.م",
+      "level": "مستوى 8 ...",
+      "xp": 3940,
+      "scopes": ["global", "year"]
+    },
+    {
+      "name": "يزن خليل",
+      "initials": "ي.خ",
+      "level": "مستوى 8 ...",
+      "xp": 3720,
+      "scopes": ["department", "year"]
+    },
+    {
+      "name": "رند عودة",
+      "initials": "ر.ع",
+      "level": "مستوى 7 ...",
+      "xp": 3510,
+      "scopes": ["year"]
+    }
+  ],
+  "ME": {
+    "rank": 14,
+    "name": "طارق...",
+    "level": "مستو...",
+    "note": "أفضل 8% بالكلية"
+  },
+  "RANK_TABS": [
+    {
+      "id": "global",
+      "label": "العام"
+    },
+    {
+      "id": "department",
+      "label": "قسم CS"
+    },
+    {
+      "id": "year",
+      "label": "السنة الثالثة"
+    }
+  ],
+  "RULES": [
+    "كل تحدي يعطي مكافأته مرة واحدة فقط.",
+    "الغارات الجماعية تتقاسم نقاط الخبرة بين كل المشاركين.",
+    "الحلول المرسلة تجريبية ولا يتم تقييمها رسمياً.",
+    "ترتيب لوحة الصدارة يتجدد كل يوم أحد."
+  ],
+  "SPOILS_XP": 550,
+  "START_XP": 2450,
+  "TABS": [
+    {
+      "id": "all",
+      "label": "الكل",
+      "icon": "apps"
+    },
+    {
+      "id": "guild",
+      "label": "غارات جماعية (Raids)",
+      "icon": "groups"
+    },
+    {
+      "id": "daily",
+      "label": "مهام أسبوعية سريعة",
+      "icon": "bolt"
+    },
+    {
+      "id": "coding",
+      "label": "تحديات البرمجة (LeetCode)",
+      "icon": "terminal"
+    },
+    {
+      "id": "exams",
+      "label": "ماراثون الامتحانات",
+      "icon": "flag"
+    }
+  ]
+}
