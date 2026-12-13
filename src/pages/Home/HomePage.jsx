@@ -53,6 +53,11 @@ function SignInPicker({ returnTo, close }) {
         </form>)}
     </Dialog>);
 }
+/* 
+    stepCard اسمه  react Component هون بنعمل  
+     number, title, description, image  الي هني ل   Destructuring  بعدها بعمل 
+     هاض الفنكشن خاص بتعديل ال ستيب كارد الي عند الانطلاق سرييعة وسلسة
+    */
 function StepCard({ number, title, description, image }) {
     return (<div className="flex h-full flex-col rounded-2xl bg-[#171b27] p-5 text-right">
             <span className="text-4xl font-extrabold text-slate-400/30">
