@@ -1,0 +1,90 @@
+ .hamza-page  {
+   display:grid;
+   gap:1rem;
+   padding:1rem;
+   
+}
+ .hamza-page h1  {
+  font-size:1.8rem;
+  font-weight:bold
+}
+ .hamza-page h3  {
+  font-weight:bold
+}
+ .hamza-page .columns  {
+  display:grid;
+  gap:1rem;
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr)
+}
+ .hamza-page .columns>div  {
+  min-width:0;
+  display:grid;
+  gap:1rem;
+  align-content:start
+}
+ .hamza-page .cards,.hamza-page .stats  {
+  display:grid;
+  gap:.75rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))
+}
+ .hamza-page .tile,.hamza-page .phase  {
+  padding:1rem;
+  border:1px solid var(--color-line);
+  border-radius:.75rem;
+  background:var(--color-raised);
+  margin-bottom:.5rem
+}
+ .hamza-page .tabs,.hamza-page .filters,.hamza-page .metrics  {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin:.75rem 0
+}
+ .hamza-page button,.hamza-page input,.hamza-page select  {
+  border:1px solid var(--color-line);
+  border-radius:.5rem;
+  padding:.5rem;
+  background:var(--color-inset);
+  max-width:100%
+}
+ .hamza-page button.active  {
+  background:var(--color-brand)
+}
+ .hamza-page button:disabled  {
+  opacity:.5
+}
+ .hamza-page .bar  {
+  height:.65rem;
+  background:var(--color-inset);
+  border-radius:1rem;
+  overflow:hidden;
+  margin:.5rem 0
+}
+ .hamza-page .bar>div  {
+  height:100%;
+  background:var(--color-accent)
+}
+ .hamza-page .gold  {
+  color:#facc15
+}
+ .hamza-page .cyan  {
+  color:var(--color-accent)
+}
+ .hamza-page .muted,.hamza-page .eyebrow  {
+  color:var(--color-muted)
+}
+ .hamza-page .crest  {
+  font-size:2rem
+}
+ @media(max-width:800px) {
+  .hamza-page .columns {
+  grid-template-columns:1fr
+}
+
+}
+
+.hamza-page [id]  {
+   scroll-margin-top: 5rem;
+   
+}
+
