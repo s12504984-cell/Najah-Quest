@@ -36,15 +36,18 @@ const grades = gradeKeys.map((grade) => [
   grade === 'W' ? 'انسحاب (W)' : grade,
 ]);
 
+// ننسّق المعدّل للعرض فقط حتى تبقى قيمته الأصلية متاحة للحساب.
 function gpa(value) {
   return Number.isFinite(value) ? number.format(value) : 'غير متاح';
 }
 
+// نميّز السيناريوهات المحفوظة باسم الفصل ووقت الحفظ.
 function scenarioLabel(record) {
   const term = TERMS.find(({ id }) => id === record.termId);
   return term.label.ar + ' · ' + formatCampusTime(record.createdAt);
 }
 
+// نضع معرّف السيناريو في الرابط لفتحه مباشرة من السجل.
 function scenarioLink(scenarioId) {
   return pageUrl(page, {
     query: { mode: 'grades', scenarioId },
@@ -52,6 +55,7 @@ function scenarioLink(scenarioId) {
   });
 }
 
+// نعرض نتيجة المحاكاة التي وصلتنا عبر props دون تغيير سجل الطالب.
 function Results({ result, priorCredits }) {
   const { projectedGpa, earnedCredits } = result;
   return (
@@ -78,6 +82,7 @@ function Results({ result, priorCredits }) {
   );
 }
 
+// نحتفظ بمعرّف السيناريو المختار للمقارنة ونبحث عن نتيجته بين السجلات.
 function ScenarioHistory({ source, records, currentGpa, onOpen }) {
   const [scenarioId, setScenarioId] = useState('');
   const selected = records.find(({ id }) => id === scenarioId);
@@ -125,6 +130,7 @@ function ScenarioHistory({ source, records, currentGpa, onOpen }) {
   );
 }
 
+// هنا يجرّب الطالب علامات مختلفة ويرى أثرها على المعدّل قبل حفظ السيناريو.
 function GradeWorkspace({
   userId,
   catalog,
@@ -135,6 +141,7 @@ function GradeWorkspace({
   hash,
 }) {
   const navigate = useNavigate();
+  // تبقى التعديلات في useState حتى يختار الطالب حفظها أو إعادة الضبط.
   const [edited, setEdited] = useState(null);
   const { pending: saving, result: savedId, error, run, clear } = useSave();
   const requestedId = query.get('scenarioId');
@@ -146,6 +153,7 @@ function GradeWorkspace({
   const requested = history.find(({ id }) => id === requestedId);
   const major = majors.find(({ id }) => id === (requested?.majorId ?? majorId));
   const prior = previousGrades(enrollments);
+  // نستبعد المساقات المكتملة والساعات غير الصالحة ونراعي التخصص إن اختير.
   const courses = catalog.filter(
     ({ id, credits }) =>
       !prior.completedIds.has(id) &&
@@ -154,15 +162,18 @@ function GradeWorkspace({
   );
   const courseHint = courses.find(({ id }) => id === courseId)?.id;
   const restored = validMarks(requested?.marks, courses);
+  // نستعيد السيناريو فقط إذا بقيت جميع علاماته صالحة للمساقات المتاحة.
   const canRestore =
     restored.length > 0 && restored.length === requested.marks.length;
   const initial = canRestore
     ? { termId: requested.termId, marks: restored }
     : termDraft(currentDemoTerm().id);
+  // نعرض مسودة الطالب إن عدّلها، وإلا نستخدم القيم الأولية.
   const draft = edited ?? initial;
   const { termId, marks } = draft;
   const result = gradeResult(draft, courses, prior);
   const preview = savedId ?? (canRestore && !edited ? requested.id : null);
+  // نستبعد المساقات المضافة مسبقًا من قائمة الاختيار لمنع تكرارها.
   const available = courses.filter(
     ({ id }) => !marks.some(({ courseId }) => courseId === id),
   );
@@ -182,6 +193,7 @@ function GradeWorkspace({
     .filter(Boolean)
     .join(' ');
 
+  // نبدأ الفصل بعلامات افتراضية قابلة للتعديل.
   function termDraft(termId) {
     return {
       termId,
@@ -189,15 +201,18 @@ function GradeWorkspace({
     };
   }
 
+  // أي تعديل جديد يلغي رسالة الحفظ السابقة حتى لا تظهر المسودة كأنها محفوظة.
   function update(next) {
     setEdited(next);
     clear();
   }
 
+  // نطلب تأكيدًا عند مغادرة مسودة معدّلة لم تُحفظ بعد.
   function canLeave(message) {
     return !saving && (!edited || savedId || window.confirm(message));
   }
 
+  // نلغي التعديلات ونزيل معرّف السيناريو من الرابط إن كان مفتوحًا.
   function reset() {
     if (!canLeave('هل تريد إعادة ضبط التعديلات؟')) return;
     update(null);
@@ -211,6 +226,7 @@ function GradeWorkspace({
       );
   }
 
+  // نقرأ المساق من النموذج ونضيفه بعلامة افتراضية بعد التحقق من توفره.
   function addCourse(event) {
     event.preventDefault();
     const id = new FormData(event.currentTarget).get('courseId');
@@ -223,6 +239,7 @@ function GradeWorkspace({
     update({ ...draft, marks });
   }
 
+  // تُنشئ map قائمة بعلامة معدّلة، وتستبعد filter المساق عند حذف علامته.
   function editGrade(id, grade) {
     const next = grade
       ? marks.map((mark) => (mark.courseId === id ? { ...mark, grade } : mark))
@@ -230,6 +247,7 @@ function GradeWorkspace({
     updateMarks(next);
   }
 
+  // نحفظ التوقعات في سجل السيناريوهات دون تعديل علامات الطالب الفعلية.
   function saveScenario() {
     if (saving || preview || !marks.length) return;
     void run(async () => {
@@ -246,6 +264,7 @@ function GradeWorkspace({
     });
   }
 
+  // نمرّر معرّف السيناريو المحفوظ إلى مخطط الفصل لعرض أثره هناك.
   const previewLink =
     preview &&
     pageUrl(PAGE_IDS.PAGE_SEMESTER_PLANNER, {
@@ -397,6 +416,7 @@ function GradeWorkspace({
   );
 }
 
+// تحمّل الصفحة البيانات وتعرض حالة الطلب قبل إظهار أدوات المحاكاة.
 export default function DecisionSimulatorPage() {
   const {
     session: { userId },
@@ -409,6 +429,7 @@ export default function DecisionSimulatorPage() {
   const saved = useResource('scenarios', {
     filters: { userId, mode: 'grades' },
   });
+  // نحدّد الطلبات التي فشلت حتى نعيد محاولتها فقط.
   const inputs = [courses, majors, enrollments];
   const failed = inputs.filter(({ status }) => status === 'error');
   const waitingForScenario =
