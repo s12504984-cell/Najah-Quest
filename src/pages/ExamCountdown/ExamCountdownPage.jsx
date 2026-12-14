@@ -27,6 +27,7 @@ const seasons = [
   ...TERMS.map(({ id, label }) => [id, label.ar]),
 ];
 
+// نختار أول امتحان قادم، ثم امتحانًا جاريًا، ثم آخر امتحان في القائمة المرتبة.
 function preferredExam(records, now) {
   return (
     records.find((exam) => isUpcoming(exam, now)) ??
@@ -37,6 +38,7 @@ function preferredExam(records, now) {
   );
 }
 
+// نعرض التأكيد أولًا ونترك تنفيذ الحذف للصفحة عبر الدالة remove.
 function DeleteDialog({ exam, remove, close }) {
   const { pending: busy, error, run } = useSave();
   return (
@@ -61,22 +63,27 @@ function DeleteDialog({ exam, remove, close }) {
   );
 }
 
+// تربط الصفحة بين الامتحان المختار والعد التنازلي وقائمة التحضير.
 export default function ExamCountdownPage() {
   const {
     session: { userId },
   } = useAuth();
+  // نطلب امتحانات الطالب فقط ونستخدم دليل المساقات لعرض أسمائها.
   const examLoad = useResource('exams', { filters: { userId } });
   const courseLoad = useResource('courses');
   const navigate = useNavigate();
   const { search } = useLocation();
+  // تحدّد حالة dialog النافذة المفتوحة، وتحمل feedback رسالة نتيجة العملية.
   const [dialog, setDialog] = useState(null);
   const [feedback, setFeedback] = useState('');
 
+  // نقرأ الفصل والامتحان من الرابط لدعم الانتقال من صفحة الرحلة الجامعية.
   const query = new URLSearchParams(search);
   const requestedSeason = query.get('season');
   const season = TERMS.find(({ id }) => id === requestedSeason)?.id;
   const requestedId = query.get('examId');
   const courses = courseLoad.data ?? [];
+  // نصفّي امتحانات الفصل عند اختياره، ثم نرتّبها من الأقدم إلى الأحدث.
   const records = (examLoad.data ?? [])
     .filter((exam) => !season || exam.termId === season)
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
@@ -87,14 +94,17 @@ export default function ExamCountdownPage() {
   const lastEnd = ends.length
     ? new Date(Math.max(...ends)).toISOString()
     : null;
+  // نحدّث الوقت في مكان واحد حتى ينتهي آخر امتحان مجدول.
   const { now } = useCountdown(lastEnd);
   const exact = records.find(({ id }) => id === requestedId);
+  // نعطي أولوية للامتحان المحدد في الرابط إذا كان ضمن القائمة الحالية.
   const selected = exact ?? preferredExam(records, now);
   const others = records.filter(({ id }) => id !== selected?.id);
   const past = others.filter((exam) => !isUpcoming(exam, now)).reverse();
   const upcoming = others.filter((exam) => isUpcoming(exam, now));
   const ready = ['ready', 'empty'].includes(examLoad.status);
 
+  // نحدّث الرابط ثم ننتقل إلى القسم المطلوب داخل الصفحة.
   function openExam(examId, term = season, section) {
     navigate(
       pageUrl(PAGE_IDS.PAGE_EXAM_COUNTDOWN, {
@@ -108,6 +118,7 @@ export default function ExamCountdownPage() {
     area?.scrollIntoView({ block: 'start' });
   }
 
+  // نحدّث الامتحان الموجود أو ننشئ امتحانًا جديدًا بقائمة تحضير أولية.
   async function save(data) {
     const exam = dialog.exam;
     if (exam?.translation)
@@ -120,6 +131,7 @@ export default function ExamCountdownPage() {
     openExam(saved.id, season ? saved.termId : undefined);
   }
 
+  // بعد الحذف نختار امتحانًا بديلًا من السجلات المتبقية.
   async function remove(exam) {
     await exams.remove(exam.id);
     setDialog(null);

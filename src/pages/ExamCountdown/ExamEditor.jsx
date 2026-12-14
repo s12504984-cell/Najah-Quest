@@ -16,12 +16,14 @@ const statuses = [
   ['cancelled', 'ملغى'],
 ];
 
+// يستخدم النموذج نفسه للإضافة والتعديل، ويمرّر البيانات للصفحة عبر onSave.
 export function ExamEditor({ exam, term, courses, onSave, onClose }) {
   const initial = campusDateTimeInput(exam?.startsAt);
   const [localTime, setLocalTime] = useState(initial);
   const [message, setMessage] = useState('');
   const { pending: busy, error, run, clear } = useSave();
   const time = parseCampusDateTime(localTime);
+  // قد يتكرر وقت محلي عند تغيير التوقيت، لذلك نحتفظ بفرق التوقيت للموعد الأصلي.
   const ambiguous = time.status === 'ambiguous';
   const storedOffset =
     exam && ambiguous && initial === localTime
@@ -32,6 +34,7 @@ export function ExamEditor({ exam, term, courses, onSave, onClose }) {
         )
       : '';
 
+  // نمنع الإرسال التقليدي للنموذج ونقرأ الحقول باستخدام FormData.
   function save(event) {
     event.preventDefault();
     if (busy) return;
@@ -47,6 +50,7 @@ export function ExamEditor({ exam, term, courses, onSave, onClose }) {
     const parsed = parseCampusDateTime(input, offset).iso;
     if (!parsed)
       return setMessage('أدخل تاريخًا ووقتًا صالحين بتوقيت الحرم الجامعي.');
+    // نحتفظ بالوقت الأصلي إذا عدّل الطالب تفاصيل أخرى فقط.
     const sameTime =
       exam && initial === input && (!ambiguous || storedOffset === offset);
     data.startsAt = sameTime ? exam.startsAt : parsed;

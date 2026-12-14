@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+// نحفظ وقت انتهاء المرحلة أثناء التشغيل فقط.
 function clock(phase, status, remainingSeconds) {
   const deadline =
     status === 'running' ? Date.now() + remainingSeconds * 1000 : null;
   return { phase, status, remainingSeconds, deadline };
 }
 
+// نحسب الباقي من وقت الانتهاء الفعلي حتى لو تأخر المتصفح في تحديث الشاشة.
 function stop(current, status) {
   const remainingSeconds = Math.max(
     0,
@@ -20,6 +22,7 @@ function stop(current, status) {
   );
 }
 
+// ينظّم useStudyTimer فترات التركيز والاستراحة ويوفّر دوال التحكم للواجهة.
 export function useStudyTimer(
   { focusMinutes, breakMinutes, selection },
   autoStart = false,
@@ -30,6 +33,7 @@ export function useStudyTimer(
   const previous = useRef({ selection, focusMinutes, breakMinutes });
   const { deadline } = timer;
 
+  // نقارن الاختيار السابق بالجديد حتى لا نعيد ضبط الوقت عند كل عرض للصفحة.
   useEffect(() => {
     const old = previous.current;
     if (
@@ -43,6 +47,7 @@ export function useStudyTimer(
     setTimer(clock('focus', start ? 'running' : 'ready', focusMinutes * 60));
   }, [selection, focusMinutes, breakMinutes, autoStart]);
 
+  // ينشئ useEffect مؤقّتًا واحدًا ويوقفه عند تغيّر موعد النهاية أو مغادرة الصفحة.
   useEffect(() => {
     if (deadline === null) return;
     const interval = setInterval(() => {
@@ -53,12 +58,14 @@ export function useStudyTimer(
     return () => clearInterval(interval);
   }, [deadline]);
 
+  // بعد التركيز ننتقل إلى الاستراحة، وبعدها نبدأ فترة تركيز جديدة.
   function nextPhase(current, status) {
     const phase = current.phase === 'focus' ? 'break' : 'focus';
     const minutes = phase === 'focus' ? focusMinutes : breakMinutes;
     return clock(phase, status, minutes * 60);
   }
 
+  // نستأنف من الوقت المتبقي، أو نبدأ المرحلة التالية إذا اكتملت الحالية.
   function start() {
     setTimer((current) => {
       if (current.status === 'running') return current;
