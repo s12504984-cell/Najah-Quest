@@ -1,18 +1,33 @@
 import { Icon } from '../../components/shared/Icon.jsx';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { ACTION_IDS } from '../../constants/actions.js';
+import { PAGE_IDS, pageUrl } from '../../routes/routes.js';
 
 // العمود الجانبي: لوحة الصدارة + الامتيازات + موسوعة القواعد
-export default function Leaderboard({ myXp, data }) {
-  const { RANK_TABS, LEADERS, ME, RULES } = data;
+export default function Leaderboard({ myXp, data, profile, account }) {
+  const { RANK_TABS, LEADERS, RULES } = data;
   const [scope, setScope] = useState('global');
   const [showRules, setShowRules] = useState(false);
 
   // STUDENT_CHALLENGES_FILTER_RANK: نعرض أول 3 بالتبويب المختار
-  const rows = LEADERS.filter((leader) => leader.scopes.includes(scope)).slice(
-    0,
-    3,
+  const scopeLeaders = LEADERS.filter((leader) =>
+    leader.scopes.includes(scope),
   );
+  const rows = scopeLeaders.slice(0, 3);
+
+  // بيانات الطالب المسجّل فعلياً (مش اسم ثابت)
+  const myName = profile.displayNameOverride || account.displayName.ar;
+  const isVisible = profile.leaderboardVisible === true;
+
+  // الترتيب = 1 + عدد اللي نقاطهم أعلى مني بنفس التبويب
+  const higher = scopeLeaders.filter((leader) => leader.xp > myXp).length;
+  const myRank = higher + 1;
+  const totalPlayers = scopeLeaders.length + 1;
+
+  // كم نقطة ناقصتني لأوصل للمركز الثالث
+  const thirdXp = rows.length === 3 ? rows[2].xp : 0;
+  const xpToTop3 = Math.max(thirdXp - myXp + 1, 0);
 
   return (
     <aside className="min-w-0 space-y-4">
@@ -81,44 +96,61 @@ export default function Leaderboard({ myXp, data }) {
 
         <p className="my-2 text-center tracking-[0.3em] text-muted">•••••</p>
 
-        {/* ترتيب الطالب الحالي */}
-        <div className="flex items-center gap-3 rounded-xl border border-brand bg-brand/20 p-3">
-          <span className="grid size-7 place-items-center rounded-full bg-accent text-sm font-bold text-inset">
-            {ME.rank}
-          </span>
-          <Icon
-            name="person"
-            className="text-[1.15rem] size-8 rounded-full bg-raised p-1.5 text-primary"
-            filled
-          />
-          <div className="min-w-0 flex-1">
-            <p className="font-bold">{ME.name}</p>
-            <p className="text-xs text-muted">{ME.level}</p>
-          </div>
-          <div className="text-end">
-            <p className="text-sm font-bold text-amber-300">
+        {/* ترتيب الطالب الحالي: بيحترم خيار الخصوصية من الملف الشخصي */}
+        <div className="rounded-xl border border-brand bg-brand/20 p-3">
+          <div className="flex items-center gap-3">
+            <span className="grid size-7 place-items-center rounded-full bg-accent text-sm font-bold text-inset">
+              {isVisible ? myRank : '—'}
+            </span>
+            <Icon
+              name="person"
+              className="text-[1.15rem] size-8 rounded-full bg-raised p-1.5 text-primary"
+              filled
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-bold">{myName}</p>
+              <p className="text-xs text-muted">
+                {isVisible
+                  ? `المركز ${myRank} من ${totalPlayers}`
+                  : 'مخفي عن لوحة الصدارة'}
+              </p>
+            </div>
+            <p className="shrink-0 text-sm font-bold text-amber-300">
               XP {myXp.toLocaleString('en')}
             </p>
-            <p className="text-xs text-accent">{ME.note}</p>
           </div>
+          {!isVisible && (
+            <p className="mt-2 text-xs text-muted">
+              ترتيبك ما بيظهر للزملاء. بتقدر تغيّر هاد من{' '}
+              <Link
+                to={pageUrl(PAGE_IDS.PAGE_STUDENT_PROFILE)}
+                className="font-bold text-accent underline"
+              >
+                الملف الشخصي
+              </Link>
+              .
+            </p>
+          )}
         </div>
 
         {/* الامتيازات */}
         <div className="mt-4 rounded-xl bg-inset p-4">
           <p className="mb-2 flex items-center gap-2 font-bold text-amber-300">
             <Icon name="military_tech" className="text-[1.15rem]" />
-            امتيازات المراكز العشرة الأولى
+            امتيازات المراكز الثلاثة الأولى
           </p>
           <p className="mb-3 text-sm leading-6 text-muted">
-            احتل أحد المراكز العشرة الأولى بحلول يوم الأحد لفتح{' '}
+            احتل أحد المراكز الثلاثة الأولى بحلول يوم الأحد لفتح{' '}
             <b className="text-foreground">"وسام شرف الكلية الهولوغرامي"</b>{' '}
             وتصريح حجز أولوية مختبرات الحوسبة المتقدمة.
           </p>
           <div className="flex justify-between text-sm">
             <span className="text-muted">
-              النقاط المطلوبة لدخول العشرة الأوائل:
+              النقاط الناقصة لتدخل المراكز الثلاثة الأولى:
             </span>
-            <span className="font-bold text-accent">+490 XP</span>
+            <span className="font-bold text-accent">
+              {xpToTop3 > 0 ? '+' + xpToTop3 + ' XP' : 'أنت ضمنهم'}
+            </span>
           </div>
         </div>
       </section>
