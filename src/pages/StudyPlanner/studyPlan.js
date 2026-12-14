@@ -9,6 +9,7 @@ export const STUDY_MODE_LABELS = Object.freeze({
 
 const priority = { urgent: 0, normal: 1, low: 2 };
 
+// تتكرر الجلسة إذا تطابق المساق واليوم ومصدر الدراسة، سواء كان امتحانًا أو مهمة.
 export function sameSourceDay(first, second) {
   return (
     first.courseId === second.courseId &&
@@ -18,12 +19,14 @@ export function sameSourceDay(first, second) {
   );
 }
 
+// ننتقل يومًا واحدًا مع مراعاة تغيّر الشهر والسنة.
 function nextDay(date) {
   const instant = new Date(date + 'T00:00:00Z');
   instant.setUTCDate(instant.getUTCDate() + 1);
   return instant.toISOString().slice(0, 10);
 }
 
+// نقترح حتى ثلاث جلسات، ونترك للطالب قرار حفظها.
 export function generateStudyPlan({
   userId,
   courses,
@@ -37,6 +40,7 @@ export function generateStudyPlan({
   if (!Object.hasOwn(STUDY_MODES, mode)) {
     return { blocks: [], notice: 'اختر وضع تركيز صالحًا.' };
   }
+  // نستبعد المواعيد الماضية والمساقات غير المتاحة والبيانات الخاصة بحساب آخر.
   function isCandidate(item, deadline) {
     return (
       item.userId === userId &&
@@ -51,6 +55,7 @@ export function generateStudyPlan({
       Date.parse(a[field]) - Date.parse(b[field]) || a.id.localeCompare(b.id)
     );
   }
+  // نعطي الأولوية لأقرب امتحان، ثم نختار مهمة حسب الأولوية والموعد إن لم نجد امتحانًا.
   const exam = exams
     .filter(
       (item) => item.status === 'scheduled' && isCandidate(item, item.startsAt),
