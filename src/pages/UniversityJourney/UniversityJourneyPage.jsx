@@ -11,6 +11,7 @@ const termNames = {
 };
 const states = { active: 'قيد الدراسة', planned: 'مخطط', completed: 'مكتمل' };
 
+// UniversityJourneyPage — كومبوننت مسيرة التخرج. يحمّل ملف الطالب وتسجيلاته وامتحاناته ومساقاته قبل عرض المسيرة.
 export default function UniversityJourneyPage() {
   // التسجيلات والامتحانات لازم تكون للحساب المفتوح.
   const { session } = useAuth();
@@ -42,6 +43,7 @@ export default function UniversityJourneyPage() {
   );
 }
 
+// Journey — كومبوننت عرض المسيرة. يحسب الساعات، يحدد الفصل من الرابط أو التسجيلات، ويربط كل مساق بأقرب امتحان مجدول.
 function Journey({ year, major, enrollments, courses, exams }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
