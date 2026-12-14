@@ -18,10 +18,12 @@ export const defaultPrep = [
   },
 ];
 
+// نستخدم العنوان الأصلي عندما لا تتوفر ترجمة عربية.
 export function examTitle(exam) {
   return exam.translation?.ar || exam.title;
 }
 
+// نحسب نسبة المهام المكتملة، ونرجع null عندما لا توجد مهام لقياس الجاهزية.
 export function readiness(exam) {
   const items = exam.prep ?? [];
   return items.length
@@ -31,10 +33,12 @@ export function readiness(exam) {
     : null;
 }
 
+// نستبعد الامتحانات الملغاة والتي بدأ وقتها من قائمة المواعيد القادمة.
 export function isUpcoming(exam, now) {
   return exam.status === 'scheduled' && Date.parse(exam.startsAt) > now;
 }
 
+// نحوّل المدة من دقائق إلى أجزاء من ألف من الثانية لتطابق وحدة Date.parse.
 export function examEnd(exam) {
   return Date.parse(exam.startsAt) + exam.durationMinutes * 60_000;
 }
