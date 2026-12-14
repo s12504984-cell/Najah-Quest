@@ -10,14 +10,18 @@ export function collectionState(...results) {
     : results.some((result) => result.status === 'loading')
       ? 'loading'
       : 'ready';
-  return { status, reload: () => Promise.all(results.map((result) => result.reload())) };
+  return {
+    status,
+    reload: () => Promise.all(results.map((result) => result.reload())),
+  };
 }
 
 // نستخدم خدمة الفريق لمكافأة المهمة، حتى تظهر في كل صفحات الحساب.
 export async function setQuestStatus(userId, quest, status) {
   await quests.patch(quest.id, {
     status,
-    completedAt: status === 'done' ? (quest.completedAt || new Date().toISOString()) : null,
+    completedAt:
+      status === 'done' ? quest.completedAt || new Date().toISOString() : null,
   });
   if (status === 'done') {
     await claimReward({
