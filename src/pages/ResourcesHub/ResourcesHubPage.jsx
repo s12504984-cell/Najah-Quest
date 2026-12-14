@@ -1,6 +1,24 @@
-import { RoutePlaceholder } from '../../components/shared/RoutePlaceholder.jsx';
-import { PAGE_IDS } from '../../routes/routes.js';
-
-export default function ResourcesHubPage() {
-  return <RoutePlaceholder pageId={PAGE_IDS.PAGE_RESOURCES_HUB} />;
+import {useState} from 'react';
+function Panel({title, children}) {
+  return (
+    <section className="panel">
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
 }
+
+function Bar({value}) {
+  return (
+    <div className="bar" role="progressbar"
+      aria-valuenow={value}
+      aria-valuemin={0}
+      aria-valuemax={100}>
+      <div style={{width: value + '%'}} />
+    </div>
+  );
+}
+const categories=['كافة الموارد','سلايدات المحاضرات الرسمية','ملخصات الطلاب المعتمدة','بنك الامتحانات المحلولة','كودات ومشاريع سابقة','مراجع وكتب PDF'];
+const vaults=[{id:1,code:'COMP231',title:'خزانة هياكل البيانات والخوارزميات',desc:'خوارزميات الترتيب وهياكل الأشجار AVL مع الشرح خطوة بخطوة.',rating:'4.9',files:42,downloads:1240,types:[1,2,3,4,5]},{id:2,code:'CYBER301',title:'خزانة أمن الشبكات والأنظمة',desc:'تدريبات Wireshark وتحليل الحزم وملاحظات الاختراق الأخلاقي.',rating:'4.8',files:28,downloads:980,types:[1,2,4]},{id:3,code:'COMP250',title:'خزانة أنظمة قواعد البيانات',desc:'مخططات ERD ومذكرات SQL والمعايرة BCNF و3NF.',rating:'4.9',files:35,downloads:1150,types:[1,2,3,5]},{id:4,code:'COMP241',title:'خزانة عمارة وتنظيم الحاسوب',desc:'محاكيات MIPS وشروحات أوامر التجميع وتمارين Pipelining.',rating:'4.7',files:31,downloads:870,types:[1,2,3,4]}];
+function VaultCard({item,saved,onSave,onView}){return <article className="tile"><small className="gold">★ {item.rating} / 5</small><p className="eyebrow">{item.code}</p><h3>{item.title}</h3><p>{item.desc}</p><p className="muted">{item.files} ملف · {item.downloads} تحميل</p><div className="tabs"><button onClick={()=>onView(item)}>استعراض الحزمة</button><button onClick={()=>onSave(item.id)}>{saved?'✓ محفوظ':'حفظ'}</button></div></article>}
+export default function ResourcesHub(){const [query,setQuery]=useState('');const [category,setCategory]=useState(0);const [faculty,setFaculty]=useState('IT');const [saved,setSaved]=useState([]);const [selected,setSelected]=useState(null);const [file,setFile]=useState('');const [message,setMessage]=useState('');const filtered=vaults.filter(v=>faculty==='IT'&&(category===0||v.types.includes(category))&&(v.title+' '+v.code+' '+v.desc).toLowerCase().includes(query.toLowerCase()));function toggle(id){setSaved(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}return <div dir="rtl"><div className="eyebrow">مستودع الموارد الجامعية // NAJAH QUEST</div><h1>بنك الموارد ومستودع المعرفة الأكاديمية</h1><p className="muted">دليلك الشامل لملخصات الدفعة، امتحانات السنوات السابقة المحلولة، سلايدات المدرسين، وروابط السحابة.</p><div className="metrics">حالة الاتصال والخدمات · بيانات عرض تجريبية</div><div className="filters"><input aria-label="بحث" placeholder="ابحث عن مساق أو مورد" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="الكلية" value={faculty} onChange={e=>setFaculty(e.target.value)}><option value="IT">كلية تكنولوجيا المعلومات وهندسة الحاسوب</option><option value="ENG">كلية الهندسة وتكنولوجيا العمارة</option><option value="MED">كلية الطب وعلوم الصحة</option><option value="SCI">كلية العلوم</option><option value="ECO">كلية الاقتصاد</option></select></div><div className="tabs">{categories.map((name,i)=><button key={name} className={category===i?'active':''} onClick={()=>setCategory(i)}>{name}</button>)}</div><div className="columns"><div><Panel title="خزائن المساقات الأبرز"><div className="cards">{filtered.map(item=><VaultCard key={item.id} item={item} saved={saved.includes(item.id)} onSave={toggle} onView={setSelected}/>)}</div>{filtered.length===0&&<p>لا توجد موارد مطابقة في البيانات التجريبية.</p>}{selected&&<article className="tile"><h3>{selected.title}</h3><p>{selected.desc}</p><p>ملفات الحزمة الأصلية غير مرفقة بالمشروع.</p><button onClick={()=>setSelected(null)}>إغلاق</button></article>}</Panel><Panel title="روابط وبوابات الحرم الجامعي السريعة"><div className="cards"><a href="https://zajel.najah.edu/" target="_blank" rel="noreferrer">بوابة زاجل الأكاديمية ↗</a><a href="https://moodle.najah.edu/" target="_blank" rel="noreferrer">منصة موودل التعليمية ↗</a><a href="https://www.najah.edu/" target="_blank" rel="noreferrer">جامعة النجاح الوطنية ↗</a><a href="https://education.github.com/pack" target="_blank" rel="noreferrer">حزمة GitHub للطلاب ↗</a></div></Panel><Panel title="ملخصات ومخططات المقررات الدراسية">{['دليل المعايرة وتطبيع الجداول (Normalization)','مخطط جداول الصواب ونظرية الرسوم البيانية','حزمة GitHub للطلاب والبريد الجامعي','مؤشرات رواتب وفرص تكنولوجيا المعلومات في فلسطين'].map(x=><article className="tile" key={x}>{x}</article>)}</Panel></div><div><Panel title="مساهمات المجتمع الأكاديمي"><p>شارك ملخصاتك واربح حتى +200 XP بعد المراجعة.</p><label>اختر ملف PDF أو ZIP أو IPYNB<input type="file" accept=".pdf,.zip,.ipynb" onChange={e=>{const f=e.target.files[0];setFile(f&&f.size<=50*1024*1024?f.name:'');setMessage(f&&f.size>50*1024*1024?'الحد الأقصى 50 ميغابايت':'')}}/></label><button disabled={!file} onClick={()=>setMessage('تم اختيار '+file+' محلياً؛ لا يوجد خادم رفع.')}>إرسال للمراجعة (تجريبي)</button><p>{message}</p></Panel><Panel title="مواردك المحفوظة"><p>{saved.length} عناصر</p>{vaults.filter(v=>saved.includes(v.id)).map(v=><p key={v.id}>{v.title} <button onClick={()=>toggle(v.id)}>إزالة</button></p>)}</Panel><Panel title="المساحة السحابية للدفعة"><Bar value={28}/><p>4.2 GB / 15.0 GB · 28%</p></Panel></div></div></div>}
