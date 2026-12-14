@@ -19,6 +19,7 @@ const statusLabels = {
   pending: 'بانتظار الموعد',
 };
 
+// انتهاء العد يعني أن الامتحان بدأ، ونستخدم مدته لمعرفة متى ينتهي.
 export function ExamHero({ exam, course, now, onWarRoom, onEdit, onDelete }) {
   const cancelled = exam.status === 'cancelled';
   const clock = countdownSnapshot(exam.startsAt, now, !cancelled);
@@ -120,6 +121,7 @@ export function ExamHero({ exam, course, now, onWarRoom, onEdit, onDelete }) {
   );
 }
 
+// نحوّل الامتحانات إلى بطاقات باستخدام map ونمرّر اختيار الطالب إلى الصفحة.
 export function ExamCards({ records, onSelect }) {
   return (
     <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
