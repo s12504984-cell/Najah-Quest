@@ -4,6 +4,7 @@ import { campusDate } from '../../utils/dates.js';
 
 export const gradeKeys = Object.keys(GRADE_POINTS);
 
+// نختار الفصل الذي يشمل تاريخ اليوم، أو أول فصل تجريبي عند عدم التطابق.
 export function currentDemoTerm() {
   const today = campusDate();
   return (
@@ -13,6 +14,7 @@ export function currentDemoTerm() {
   );
 }
 
+// نحسب النقاط السابقة بضرب نقاط كل علامة في عدد الساعات المعتمدة للمساق.
 export function previousGrades(enrollments) {
   const completedIds = new Set();
   let priorCredits = 0;
@@ -29,10 +31,12 @@ export function previousGrades(enrollments) {
   return { completedIds, priorCredits, priorQualityPoints };
 }
 
+// نتحقق من نطاق الساعات قبل إدخالها في حساب المعدّل.
 export function validCredits(credits) {
   return Number.isInteger(credits) && credits > 0 && credits <= 12;
 }
 
+// نبدأ بمساقات الفصل النشطة والمخططة ونضم المساق القادم من الرابط إن كان متاحًا.
 export function startingMarks(termId, courses, enrollments, courseHint) {
   const active = enrollments.filter(
     (item) =>
@@ -46,6 +50,7 @@ export function startingMarks(termId, courses, enrollments, courseHint) {
     .map(({ id }) => ({ courseId: id, grade: 'B' }));
 }
 
+// نتجاهل العلامات غير المعروفة والمساقات المكررة عند قراءة سيناريو محفوظ.
 export function validMarks(marks, courses) {
   if (!Array.isArray(marks)) return [];
   const valid = [];
@@ -58,6 +63,7 @@ export function validMarks(marks, courses) {
   return valid;
 }
 
+// نرسل العلامات المتوقعة مع النقاط والساعات السابقة لحساب المعدّل التراكمي.
 export function gradeResult(draft, courses, prior) {
   // نقرأ الساعات من المساق ونحفظ في السيناريو درجة المساق ومعرّفه فقط.
   const marks = draft.marks.map((item) => ({
