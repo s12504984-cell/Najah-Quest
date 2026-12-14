@@ -6,7 +6,7 @@ import { useResource } from '../../hooks/useResource.js';
 import { AsyncState } from '../../components/shared/AsyncState.jsx';
 import { Dialog } from '../../components/shared/Dialog.jsx';
 import { PAGE_IDS, pageUrl, safeReturnUrl } from '../../routes/routes.js';
-// اختيار حساب تجريبي من نفس نظام تسجيل الدخول في المشروع.
+// SignInPicker — كومبوننت نافذة الدخول التجريبي داخل الرئيسية. يعرض الحسابات المتاحة ويستقبل مسار العودة وزر الإغلاق.
 function SignInPicker({ returnTo, close }) {
   const { signIn } = useAuth();
   const navigate = useNavigate();
@@ -15,6 +15,7 @@ function SignInPicker({ returnTo, close }) {
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
   const selected = choice || accounts.data?.[0]?.id || '';
+  // handleSubmit — تعمل عند إرسال نموذج الدخول. تسجّل الحساب المختار، ثم تودّي المستخدم للمسار المطلوب أو لوحة التحكم.
   async function handleSubmit(event) {
     event.preventDefault();
     if (pending || !selected) return;
@@ -77,7 +78,7 @@ function SignInPicker({ returnTo, close }) {
     </Dialog>
   );
 }
-// بطاقة واحدة، نمرّر لها بيانات الخطوة عند استخدامها.
+// StepCard — كومبوننت بطاقة الخطوة في الرئيسية. يعرض رقم الخطوة وعنوانها ووصفها وصورتها.
 function StepCard({ number, title, description, image }) {
   return (
     <div className="flex h-full flex-col rounded-2xl bg-[#171b27] p-5 text-right">
@@ -101,13 +102,14 @@ function StepCard({ number, title, description, image }) {
   );
 }
 
+// HomePage — كومبوننت الصفحة الرئيسية. يعرض أقسام التعريف والميزات والخطوات ويفتح نافذة الدخول عند طلبها من الرابط.
 function HomePage() {
   const { t } = useLanguage();
   const [query, setQuery] = useSearchParams();
   const infoDialog = useRef(null);
   const [info, setInfo] = useState({ title: '', text: '' });
 
-  // نخزن نص السؤال، وبعدها نفتح نافذة الإجابة.
+  // openInfo — تحفظ عنوان ونص الإجابة عند الضغط على الأسئلة الشائعة، ثم تفتح نافذة الحوار.
   function openInfo(title, text) {
     setInfo({ title, text });
     infoDialog.current?.showModal();

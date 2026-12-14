@@ -33,6 +33,7 @@ const topics = [
   'تصميم تجربة المستخدم',
 ];
 
+// StudentProfilePage — كومبوننت الملف الشخصي. يحمّل بيانات حساب الجلسة والتخصصات، ثم يحسب نقاط الخبرة ويمررها لنموذج الملف.
 export default function StudentProfilePage() {
   // معرّف الجلسة هو اللي بحدد أي حساب وأي ملف بنجيب.
   const { session } = useAuth();
@@ -73,6 +74,7 @@ export default function StudentProfilePage() {
   );
 }
 
+// ProfileForm — كومبوننت العرض والتعديل داخل الملف الشخصي. يمسك مسودة الحقول ويتحكم بمعاينة البطاقة والحفظ.
 function ProfileForm({ account, profile, majors, xp }) {
   // القيم من الـAPI، ونسخة التعديل بتظهر في البطاقة قبل الحفظ.
   const saved = {
@@ -95,11 +97,13 @@ function ProfileForm({ account, profile, majors, xp }) {
   const avatar = avatars.find(([id]) => id === values.avatarId);
   const role = roles.find(([id]) => id === values.archetype);
 
+  // update — تحدّث حقلًا واحدًا في مسودة التعديل وتمسح رسالة الخطأ السابقة.
   function update(fieldName, value) {
     setDraft((current) => ({ ...current, [fieldName]: value }));
     setError('');
   }
 
+  // toggleInterest — تضيف الاهتمام المختار للمسودة أو تشيله إذا كان مختار من قبل.
   function toggleInterest(topic) {
     const interests = values.interests.includes(topic)
       ? values.interests.filter((item) => item !== topic)
@@ -107,6 +111,7 @@ function ProfileForm({ account, profile, majors, xp }) {
     update('interests', interests);
   }
 
+  // handleSave — تعمل عند إرسال النموذج. تتحقق من الاسم وتحفظ التعديلات عبر واجهة البيانات وتعرض النتيجة.
   async function handleSave(event) {
     event.preventDefault();
     if (!draft || pending) return;

@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { AsyncState } from '../../components/shared/AsyncState.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useResource } from '../../hooks/useResource.js';
@@ -12,6 +11,7 @@ const termNames = {
 };
 const states = { active: 'قيد الدراسة', planned: 'مخطط', completed: 'مكتمل' };
 
+// UniversityJourneyPage — كومبوننت مسيرة التخرج. يحمّل ملف الطالب وتسجيلاته وامتحاناته ومساقاته قبل عرض المسيرة.
 export default function UniversityJourneyPage() {
   // التسجيلات والامتحانات لازم تكون للحساب المفتوح.
   const { session } = useAuth();
@@ -43,8 +43,9 @@ export default function UniversityJourneyPage() {
   );
 }
 
+// Journey — كومبوننت عرض المسيرة. يحسب الساعات، يحدد الفصل من الرابط أو التسجيلات، ويربط كل مساق بأقرب امتحان مجدول.
 function Journey({ year, major, enrollments, courses, exams }) {
-  const [selectedTerm, setSelectedTerm] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   // بنجمع الساعات الممنوحة للمساقات المكتملة مرة وحدة لكل مساق.
   const completedByCourse = new Map();
@@ -67,12 +68,34 @@ function Journey({ year, major, enrollments, courses, exams }) {
       ? Math.min(100, (completedCredits / requiredCredits) * 100)
       : 0;
 
-  // بيانات الـAPI بتحدد الفصل لكل تسجيل. بنعرض الموجود منها حسب اختيار الطالب.
-  const termIds = [...new Set(enrollments.map((entry) => entry.termId))];
-  const activeTerm = termIds.includes(selectedTerm) ? selectedTerm : termIds[0];
+  // نختار الفصل من الرابط إذا كان مسجلاً للحساب، وإلا نعرض فصل المساقات النشطة.
+  const termIds = [
+    ...new Set(enrollments.map((entry) => entry.termId).filter(Boolean)),
+  ];
+  const requestedTerm = searchParams.get('termId');
+  const currentTerm = enrollments.find(
+    (entry) => entry.state === 'active' && entry.termId,
+  )?.termId;
+  const activeTerm = termIds.includes(requestedTerm)
+    ? requestedTerm
+    : (currentTerm ?? termIds[0]);
   const termEnrollments = enrollments.filter(
     (entry) => entry.termId === activeTerm,
   );
+
+  // ترتيب الامتحانات تصاعدياً يخلّي أول تطابق هو أقرب موعد للمساق.
+  const now = Date.now();
+  const upcomingExams = exams
+    .filter(
+      (exam) =>
+        exam.termId === activeTerm &&
+        exam.status === 'scheduled' &&
+        Date.parse(exam.startsAt) > now,
+    )
+    .sort(
+      (first, second) =>
+        Date.parse(first.startsAt) - Date.parse(second.startsAt),
+    );
 
   return (
     <div
@@ -140,7 +163,11 @@ function Journey({ year, major, enrollments, courses, exams }) {
                 aria-pressed={activeTerm === termId}
                 aria-controls="transcript"
                 className="rounded-xl border border-white/10 bg-[#10131d] px-4 py-3 text-sm hover:border-cyan-300/50 aria-pressed:border-cyan-300 aria-pressed:text-cyan-300"
-                onClick={() => setSelectedTerm(termId)}
+                onClick={() => {
+                  const nextParams = new URLSearchParams(searchParams);
+                  nextParams.set('termId', termId);
+                  setSearchParams(nextParams, { preventScrollReset: true });
+                }}
               >
                 {termNames[termId] ?? 'الفصل ' + (index + 1)}
               </button>
@@ -167,11 +194,8 @@ function Journey({ year, major, enrollments, courses, exams }) {
                 const course = courses.find(
                   (item) => item.id === entry.courseId,
                 );
-                const exam = exams.find(
-                  (item) =>
-                    item.courseId === entry.courseId &&
-                    item.termId === entry.termId &&
-                    item.status === 'scheduled',
+                const exam = upcomingExams.find(
+                  (item) => item.courseId === entry.courseId,
                 );
                 return (
                   <li
