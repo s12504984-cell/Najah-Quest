@@ -22,8 +22,9 @@ export default function StudentChallengesPage() {
   const myClaims = useResource('claims', { filters: { userId } });
   const attendance = useResource('attendance', { filters: { userId } });
   const records = useResource('challenges', { filters: { userId } });
+  const account = useResource('accounts', { id: userId });
 
-  const all = [profile, myClaims, attendance, records];
+  const all = [profile, myClaims, attendance, records, account];
   const failed = error || all.some((item) => item.status === 'error');
   if (!data || all.some((item) => !item.data)) {
     function retry() {
@@ -44,6 +45,7 @@ export default function StudentChallengesPage() {
       claimList={myClaims.data}
       attendance={attendance.data}
       records={records.data}
+      account={account.data}
     />
   );
 }
@@ -55,6 +57,7 @@ function StudentChallengesContent({
   claimList,
   attendance,
   records,
+  account,
 }) {
   const { TABS, HERO_STATS, FEATURED_RAID, CHALLENGES, SPOILS_XP } = data;
 
@@ -441,7 +444,12 @@ function StudentChallengesContent({
           )}
         </section>
 
-        <Leaderboard myXp={myXp} data={data} />
+        <Leaderboard
+          myXp={myXp}
+          data={data}
+          profile={profile}
+          account={account}
+        />
       </div>
     </div>
   );
