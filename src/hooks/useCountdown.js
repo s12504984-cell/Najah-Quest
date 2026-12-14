@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+// نتحقق من صحة التاريخ لأن JavaScript قد يصحّح تاريخًا غير موجود تلقائيًا.
 function getTargetTime(targetIso) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(targetIso))
     return NaN;
@@ -14,6 +15,7 @@ function getTargetTime(targetIso) {
   return date.getTime();
 }
 
+// نحوّل فرق الوقت إلى أيام وساعات ودقائق وثوانٍ دون إظهار قيمة سالبة.
 export function countdownSnapshot(targetIso, now, enabled = true) {
   const deadline = getTargetTime(targetIso);
   let remainingSeconds = 0;
@@ -37,6 +39,7 @@ export function countdownSnapshot(targetIso, now, enabled = true) {
   };
 }
 
+// نحفظ الوقت الحالي في useState حتى تتجدد الأرقام المعروضة عند تغيّره.
 export function useCountdown(targetIso, { enabled = true } = {}) {
   const [now, setNow] = useState(Date.now);
   const deadline = getTargetTime(targetIso);
@@ -52,6 +55,7 @@ export function useCountdown(targetIso, { enabled = true } = {}) {
       if (currentTime >= deadline) clearInterval(interval);
     }
 
+    // نوقف التحديثات عند بلوغ الموعد وننظّف المؤقّت عند تغيّر الموعد أو مغادرة الصفحة.
     if (deadline > Date.now()) interval = setInterval(updateClock, 1000);
     updateClock();
     return () => clearInterval(interval);
