@@ -8,10 +8,12 @@ const labels = {
   complete: ['اكتمل الوقت'],
 };
 
+// نستقبل حالة المؤقّت من الصفحة عبر props ونطلب منها إنهاء الجلسة عبر onFinish.
 export function FocusTimer({ timer, session, pending, onFinish }) {
   const { phase, status, remainingSeconds, start, pause, reset } = timer;
   const running = status === 'running';
   const focus = phase === 'focus';
+  // نقسم الثواني إلى دقائق وباقي ثوانٍ ونضيف صفرًا للأعداد من خانة واحدة.
   const time = [Math.floor(remainingSeconds / 60), remainingSeconds % 60]
     .map((value) => String(value).padStart(2, '0'))
     .join(':');
