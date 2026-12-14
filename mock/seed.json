@@ -148,6 +148,66 @@
       "facultyId": "faculty-it",
       "category": "elective",
       "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp241",
+      "code": "COMP241",
+      "title": {
+        "en": "Computer Systems",
+        "ar": "أنظمة الحاسوب"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp250",
+      "code": "COMP250",
+      "title": {
+        "en": "Databases",
+        "ar": "قواعد البيانات"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp332",
+      "code": "COMP332",
+      "title": {
+        "en": "Operating Systems",
+        "ar": "نظم التشغيل"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-comp340",
+      "code": "COMP340",
+      "title": {
+        "en": "Algorithm Design",
+        "ar": "تصميم الخوارزميات"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "major",
+      "prerequisiteCourseIds": []
+    },
+    {
+      "id": "course-math201",
+      "code": "MATH201",
+      "title": {
+        "en": "Mathematics (Demo)",
+        "ar": "رياضيات (تجريبي)"
+      },
+      "credits": 3,
+      "facultyId": "faculty-it",
+      "category": "university",
+      "prerequisiteCourseIds": []
     }
   ],
   "majors": [
@@ -168,7 +228,12 @@
         "course-math210",
         "course-comp112",
         "course-math102",
-        "course-comp351"
+        "course-comp351",
+        "course-comp241",
+        "course-comp250",
+        "course-comp332",
+        "course-comp340",
+        "course-math201"
       ],
       "tracks": [
         {
@@ -179,6 +244,90 @@
           }
         }
       ]
+    },
+    {
+      "id": "major-cyber",
+      "code": "CYBER-BSC",
+      "name": {
+        "en": "Cybersecurity",
+        "ar": "الأمن السيبراني ومكافحة الجرائم الرقمية (B.Sc)"
+      },
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "totalCredits": 134,
+      "courseIds": [
+        "course-comp231",
+        "course-comp241",
+        "course-comp332",
+        "course-math201"
+      ],
+      "tracks": []
+    },
+    {
+      "id": "major-ai",
+      "code": "AIDS-BSC",
+      "name": {
+        "en": "Data Science and AI",
+        "ar": "علم البيانات والذكاء الاصطناعي (B.Sc)"
+      },
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "totalCredits": 132,
+      "courseIds": [
+        "course-comp231",
+        "course-comp250",
+        "course-math201"
+      ],
+      "tracks": []
+    },
+    {
+      "id": "major-se",
+      "code": "SE-BSC",
+      "name": {
+        "en": "Software Engineering",
+        "ar": "هندسة البرمجيات (B.Sc)"
+      },
+      "facultyId": "faculty-it",
+      "degree": "bsc",
+      "totalCredits": 136,
+      "courseIds": [
+        "course-comp231",
+        "course-comp250",
+        "course-math201"
+      ],
+      "tracks": []
+    },
+    {
+      "id": "major-ce",
+      "code": "CE-ENG",
+      "name": {
+        "en": "Computer Systems Engineering",
+        "ar": "هندسة أنظمة الحاسوب (B.Eng)"
+      },
+      "facultyId": "faculty-eng",
+      "degree": "beng",
+      "totalCredits": 160,
+      "courseIds": [
+        "course-comp241",
+        "course-comp332",
+        "course-math201"
+      ],
+      "tracks": []
+    },
+    {
+      "id": "major-mis",
+      "code": "MIS-BSC",
+      "name": {
+        "en": "Management Information Systems",
+        "ar": "نظم المعلومات الإدارية وتكنولوجيا الأعمال (B.Sc)"
+      },
+      "facultyId": "faculty-bus",
+      "degree": "bsc",
+      "totalCredits": 126,
+      "courseIds": [
+        "course-comp250"
+      ],
+      "tracks": []
     }
   ],
   "enrollments": [
@@ -362,7 +511,10 @@
           "checked": false
         }
       ],
-      "resourceIds": ["resource-bst", "resource-demo-bst-sheet"],
+      "resourceIds": [
+        "resource-bst",
+        "resource-demo-bst-sheet"
+      ],
       "translation": {
         "en": "Midterm",
         "ar": "امتحان هياكل البيانات النصفي"
