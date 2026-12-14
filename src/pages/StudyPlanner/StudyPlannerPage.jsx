@@ -34,10 +34,12 @@ import {
 const card = 'min-w-0 rounded-xl border border-line bg-panel p-4';
 const modeOptions = Object.entries(modes);
 
+// نفضّل العنوان العربي إذا كانت للجلسة ترجمة.
 function titleOf(item) {
   return item.translation?.ar ?? item.title;
 }
 
+// نربط المكافأة بمعرّف الجلسة حتى لا يحصل الطالب على النقاط مرتين.
 function award(item) {
   return claimReward({
     userId: item.userId,
@@ -47,6 +49,7 @@ function award(item) {
   });
 }
 
+// نستخدم الحقول نفسها للمسودة الجديدة ولتعديل جلسة محفوظة.
 function SessionFields({ item, options, pending }) {
   const rows = [
     ['title', 'عنوان الجلسة', { maxLength: 120, wide: true, autoFocus: true }],
@@ -68,6 +71,7 @@ function SessionFields({ item, options, pending }) {
   );
 }
 
+// نصفّي المواعيد حسب المساق ثم نرتّبها لنربط الطالب بأقرب امتحان ومحاضرة.
 function UpcomingLinks({ exams, lectures, courseId }) {
   function next(rows) {
     return rows
@@ -121,6 +125,7 @@ function UpcomingLinks({ exams, lectures, courseId }) {
   );
 }
 
+// تجمع الصفحة بين اقتراح خطة، وحفظ الجلسات، وتشغيل مؤقّت الجلسة المختارة.
 export default function StudyPlannerPage() {
   const {
     session: { userId },
@@ -128,10 +133,12 @@ export default function StudyPlannerPage() {
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
+  // نقرأ المساق والجلسة من الرابط حتى يبقى الاختيار عند تحديث الصفحة.
   const query = new URLSearchParams(search);
   const sessionId = query.get('sessionId');
   const courseId = query.get('courseId') ?? '';
   const filters = { userId };
+  // دليل المساقات مشترك، أما الجلسات والمواعيد فنطلبها لحساب الطالب الحالي.
   const catalog = useResource('courses');
   const lectures = useResource('lectures', { filters });
   const exams = useResource('exams', { filters });
@@ -139,6 +146,7 @@ export default function StudyPlannerPage() {
   const sessions = useResource('studySessions', { filters });
   const { data: claims } = useResource('claims', { filters });
   const { data: profile } = useResource('profiles', { id: userId });
+  // نحفظ اختيارات المستخدم مؤقتًا في useState حتى تظهر التعديلات قبل الحفظ.
   const [mode, setMode] = useState('balanced');
   const [drafts, setDrafts] = useState([]);
   const [editor, setEditor] = useState(null);
@@ -160,6 +168,7 @@ export default function StudyPlannerPage() {
   const { breakMinutes } = STUDY_MODES[currentMode];
   const focusMinutes =
     bound?.durationMinutes ?? STUDY_MODES[currentMode].focusMinutes;
+  // نبدأ المؤقّت تلقائيًا عند طلب البدء، ونتجنب إعادة تشغيله عند الرجوع بالمتصفح.
   const timer = useStudyTimer(
     {
       focusMinutes,
@@ -171,12 +180,14 @@ export default function StudyPlannerPage() {
   const { pause } = timer;
   const running = timer.status === 'running';
 
+  // عند الرجوع أو التقدّم نوقف المؤقّت مؤقتًا، ونزيل المستمع عند مغادرة الصفحة.
   useEffect(() => {
     window.addEventListener('popstate', pause);
     return () => window.removeEventListener('popstate', pause);
   }, [pause]);
   const today = campusDate();
   const completed = rows.filter(({ status }) => status === 'done');
+  // نجمع مدة الجلسات التي أكملها الطالب اليوم حسب توقيت الجامعة.
   const todayMinutes = completed.reduce(
     (total, item) =>
       campusDate(item.completedAt) === today
@@ -198,6 +209,7 @@ export default function StudyPlannerPage() {
         ? 'courseId'
         : '';
 
+  // نفحص مرة واحدة الجلسات المكتملة التي حُفظت دون تسجيل مكافأتها.
   useEffect(() => {
     if (recovered.current || !claims || !sessions.data) return;
     recovered.current = true;
@@ -212,6 +224,7 @@ export default function StudyPlannerPage() {
     setFeedback({ text, error });
   }
 
+  // نغيّر اختيارًا واحدًا في الرابط ونحتفظ بباقي الإعدادات.
   function changeQuery(name, value, { timerStart, replace = true } = {}) {
     if (value) query.set(name, value);
     else query.delete(name);
@@ -224,6 +237,7 @@ export default function StudyPlannerPage() {
     );
   }
 
+  // تغيير نمط الدراسة يفصل المؤقّت عن الجلسة السابقة بعد تأكيد الطالب إذا كان يعمل.
   function selectMode(next) {
     if (next === currentMode && !bound) return;
     if (running && !window.confirm('هل تريد إيقاف المؤقت وتبديل النمط؟'))
@@ -232,6 +246,7 @@ export default function StudyPlannerPage() {
     if (sessionId) changeQuery('sessionId', '', { replace: false });
   }
 
+  // نمرّر طلب بدء جديدًا مع الرابط حتى لو اختار الطالب الجلسة نفسها مرة أخرى.
   function startSession(item) {
     if (running && !window.confirm('هل تريد إيقاف المؤقت وتحميل هذه الجلسة؟'))
       return;
@@ -242,6 +257,7 @@ export default function StudyPlannerPage() {
     document.getElementById('timer')?.scrollIntoView({ block: 'start' });
   }
 
+  // نولّد اقتراحات يمكن مراجعتها وتعديلها قبل إرسالها إلى الخادم.
   function generate() {
     if (
       drafts.length &&
@@ -263,6 +279,7 @@ export default function StudyPlannerPage() {
     show(notice);
   }
 
+  // نوحّد طريقة عرض أخطاء الحفظ بدل تكرارها مع كل عملية.
   function write(action, error) {
     setFeedback(null);
     return run(action, () => show(error, true));
@@ -273,6 +290,7 @@ export default function StudyPlannerPage() {
     setEditor(item);
   }
 
+  // نمنع إعادة تحميل الصفحة عند الإرسال ثم نتحقق من العنوان والتاريخ والتكرار.
   function save(event) {
     event.preventDefault();
     if (pending) return;
@@ -315,6 +333,7 @@ export default function StudyPlannerPage() {
     )
       return show('توجد جلسة لهذا المصدر في هذا اليوم. اختر يومًا آخر.', true);
 
+    // ننشئ سجلًا للمسودة، أما الجلسة المحفوظة فنحدّث حقولها فقط.
     void write(async () => {
       if (draft) {
         await studySessions.create({ ...fields, id: item.id, userId });
@@ -329,6 +348,7 @@ export default function StudyPlannerPage() {
     }, 'تعذّر حفظ الجلسة. حاول مرة أخرى.');
   }
 
+  // نقرأ آخر حالة للجلسة ونسجّل إكمالها قبل طلب المكافأة.
   function finish(item) {
     if (pending || !window.confirm('هل تريد تسجيل هذه الجلسة كمكتملة؟')) return;
     void write(async () => {
@@ -346,6 +366,7 @@ export default function StudyPlannerPage() {
     }, 'تعذّر حفظ الإكمال أو النقاط. أعد فتح الصفحة للمحاولة.');
   }
 
+  // نعرض إجراءات مختلفة للجلسة حسب حالتها.
   function sessionRow(item) {
     const draft = drafts.some(({ id }) => id === item.id);
     const options = draft
