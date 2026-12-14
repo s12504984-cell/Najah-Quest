@@ -20,10 +20,12 @@ const shortcuts = [
   },
 ];
 
+// نعرض مهام التحضير وروابط الموارد والمحاكي للمساق المرتبط بالامتحان.
 export function ExamPreparation({ exam, ready, reload }) {
   const { pending, result, error, run } = useSave();
   const items = exam?.prep ?? [];
 
+  // نقرأ أحدث قائمة ثم نغيّر حالة العنصر المحدد فقط ونُعيد تحميل البيانات بعد الحفظ.
   function toggle(itemId, checked) {
     async function saveItem() {
       const current = await exams.get(exam.id);
